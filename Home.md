@@ -5,7 +5,7 @@
 
 
 ## 설치
-```
+```bash
 pip install finance-datareader
 ```
 
