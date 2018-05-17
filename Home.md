@@ -12,3 +12,11 @@ FinanceDataReader는 [pandas-datareader](https://pandas-datareader.readthedocs.i
 * 환율 데이터: USD/KRX (원달러 환율), USD/EUR(달러당 유로화 환율), CNY/KRW: 위엔화 원화 환율
 * 암호화폐 가격: BTC/USD (비트코인 달러 가격, Bitfinex), BTC/KRW (비트코인 원화 가격, 빗썸)
 * 거래소별 전체 종목 코드: KRX (KOSPI, KODAQ, KONEX), NASDAQ, NYSE, AMEX, S&P 500 종목
+
+
+# 설치
+
+```bash
+pip install finance-datareader
+```
+### 2018 http://financedata.kr
