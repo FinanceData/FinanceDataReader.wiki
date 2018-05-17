@@ -8,7 +8,7 @@ FinanceDataReader는 [pandas-datareader](https://pandas-datareader.readthedocs.i
 
 * 해외주식 가격 데이터: AAPL(애플), AMZN(아마존), GOOG(구글) 등
 * 국내주식 가격 데이터: 005930(삼성전자), 091990(셀트리온헬스케어) 등
-* 각종 지수: KS11(코스피지수), KQ11(코스닥지수), DJI(다우지수), IXIC(나스닥지수), US500(S&P 5000)
+* 각종 지수: KS11(코스피), KQ11(코스닥), DJI(다우), IXIC(나스닥), US500(S&P 5000)
 * 환율 데이터: USD/KRX (원달러 환율), USD/EUR(달러유로 환율), CNY/KRW: 위엔화원화 환율
 * 암호화폐 가격: BTC/USD (비트코인 달러 가격, Bitfinex), BTC/KRW (비트코인 원화 가격, 빗썸)
 * 거래소별 전체 종목 코드: KRX (KOSPI, KODAQ, KONEX), NASDAQ, NYSE, AMEX, S&P500
