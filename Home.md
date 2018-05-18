@@ -19,4 +19,3 @@ FinanceDataReader는 [pandas-datareader](https://pandas-datareader.readthedocs.i
 ```bash
 pip install finance-datareader
 ```
-### 2018 http://financedata.kr
