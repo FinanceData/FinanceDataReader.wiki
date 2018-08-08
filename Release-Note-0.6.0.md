@@ -14,5 +14,3 @@ df = fdr.DataReader('000150', '2018-01-01', '2018-03-30', country='KR')
 df = fdr.DataReader('000150', '2018-01-01', '2018-03-30', country='CN') 
 ```
 Release Note 0.6.0 2018-08-08
-
-end-of-note
