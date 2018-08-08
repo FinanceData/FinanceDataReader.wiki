@@ -1,5 +1,3 @@
-# Release Note 0.6.0 2018-08-08
-
 ## 1. DataReader() 국가 지정 옵션 추가 v0.6.0
 
 DataReader(symbol, stat=None, end=None, country=None)
@@ -12,3 +10,6 @@ df = fdr.DataReader('000150', '2018-01-01', '2018-03-30') # default: 'KR'
 df = fdr.DataReader('000150', '2018-01-01', '2018-03-30', country='KR')
 df = fdr.DataReader('000150', '2018-01-01', '2018-03-30', country='CN') 
 ```
+Release Note 0.6.0 2018-08-08
+
+end-of-note
