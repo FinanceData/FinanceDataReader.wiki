@@ -1,1 +1,0 @@
-### 2018 http://financedata.kr
