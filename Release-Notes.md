@@ -1,0 +1,1 @@
+* [[Release Note 0.6.0]]
