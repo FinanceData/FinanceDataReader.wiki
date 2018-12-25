@@ -1,5 +1,6 @@
 2018-12-24 v0.7.0
-* Adjust Price for KRX stocks
+* Adjust Price for KRX stocks (1992년~현재 가격을 수정가격으로 지원)
+* BRK.B --> BRKB, BF.B --> BFB fdr.StockListing('S&P500')
 
 2018-08-08 v0.6.0
 * Country code assigned ('KR', 'US', 'CN', 'JP')
