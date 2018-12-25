@@ -1,4 +1,5 @@
 [[Home]]
+* [[Users Guide]]
 * [[Quick Reference]]
 * [[Changes]]
     * [[Release Notes]]
