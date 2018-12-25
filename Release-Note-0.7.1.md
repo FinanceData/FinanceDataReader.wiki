@@ -1,4 +1,4 @@
-2018-12-24 v0.7.0
+2018-12-24 v0.7.1
 
 ## 1. Adjust Price for KRX stocks #IMPROV
 investing의 국내 종목 가격의 경우 수정 가격(Adjust) 반영이 늦거나 잘못된 가격을 포함하는 경우가 있음
