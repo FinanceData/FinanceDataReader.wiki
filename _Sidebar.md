@@ -1,2 +1,3 @@
 [[Home]]
+* [[Changes]]
 * [[Release Notes]]
