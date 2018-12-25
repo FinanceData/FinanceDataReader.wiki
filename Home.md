@@ -1,7 +1,7 @@
-# FinanceDataReader
+## FinanceDataReader
 Financial data reader
 
-# Overview
+## Overview
 The FinanceDataReader is intended to complement rather than replacement [pandas-datareader](https://pandas-datareader.readthedocs.io). 
 
 The main functions are as follows.
@@ -13,7 +13,7 @@ The main functions are as follows.
 * Cryptocurrency: BTC/USD (Bitfinex), BTC/KRW (Bithumb)
 * Symbols listings: KRX (KOSPI, KODAQ, KONEX), NASDAQ, NYSE, AMEX and S&P 500
 
-# 개요
+## 개요
 금융 데이터를 다루는데 가장 기본이 되는 데이터는 거래소별 전체 종목 코드와 가격 데이터이다.
 
 FinanceDataReader는 [pandas-datareader](https://pandas-datareader.readthedocs.io) 를 대체하기 보다 보완하기 위한 목적으로 만들어졌다. 주요한 기능은 다음과 같다.
@@ -26,7 +26,7 @@ FinanceDataReader는 [pandas-datareader](https://pandas-datareader.readthedocs.i
 * 거래소별 전체 종목 코드: KRX (KOSPI, KODAQ, KONEX), NASDAQ, NYSE, AMEX, S&P500
 
 
-# Quick Start
+## Quick Start
 
 ```python
 import FinanceDataReader as fdr
@@ -64,15 +64,15 @@ df_krx = fdr.StockListing('KRX')
 df_spx = fdr.StockListing('S&P500')
 ```
 
-# Changes
+## Changes
 https://github.com/FinanceData/FinanceDataReader/wiki/Changes
 
 
-# Notes (Korean)
+## Notes
 * All stock price of KRX is adjust price and date from year 1992<br>
 한국거래소 종목의 모두 수정가격 adjust 이며, 1992년 부터 현재까지 가격 데이터를 제공합니다
 
-# 설치
+## install
 ```bash
 pip install finance_datareader
 ```
