@@ -1,5 +1,5 @@
 
-# FinanceDataReader 사용자 안내서
+# FinanceDataReader Users Guide
 
 <img src="https://i.imgur.com/r0YE5Xs.png"> 
 
