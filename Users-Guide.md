@@ -8,18 +8,6 @@
 <!-- TEASER_END -->
 ### 2018,2019 FinanceData.KR
 
-
-```python
-#  차트 설정
-%matplotlib inline
-import matplotlib.pyplot as plt
-
-plt.rcParams["font.family"] = 'nanummyeongjo'
-plt.rcParams["figure.figsize"] = (14,4)
-plt.rcParams['lines.linewidth'] = 2
-plt.rcParams["axes.grid"] = True
-```
-
 # 개요
 
 금융 데이터를 다루는데 가장 기본이 되는 데이터는 거래소별 전체 종목 코드와 가격 데이터 이다.
