@@ -6,7 +6,7 @@
 한국 주식 가격, 미국주식 가격, 지수, 환율, 암호화폐 가격, 종목 리스팅 등 금융 데이터 수집 라이브러리
 
 <!-- TEASER_END -->
-### 2018 FinanceData.KR
+### 2018,2019 FinanceData.KR
 
 
 ```python
