@@ -22,7 +22,7 @@ df_etf = fdr.EtfListing('KR') # 'KR' 생략가능
 df = fdr.DataReader('069500', '2019-01-01') # 2019년 1월 1일부터 현재까지
 
 # SPDR S&P 500 ETF
-df = fdr.DataReader('SPY', '2019-01-01', '2019-06-30') 2019-01-01~2019-06-30 S&P500 ETF
+df = fdr.DataReader('SPY', '2019-01-01', '2019-06-30') 2019-01-01부터 2019-06-30까지 S&P500 ETF
 
 # 홍콩 7500: CSOP Hang Seng Index Daily (-2x) Inverse
 df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', country='HK')
