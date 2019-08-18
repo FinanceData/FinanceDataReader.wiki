@@ -10,9 +10,12 @@
 * 'FR': 프랑스
 
 ```python
-df_etf = fdr.EtfListing('KR') # 'KR' 생략가능
+df_etf_kr = fdr.EtfListing('KR') # 'KR' 생략가능
+df_etf_us = fdr.EtfListing('US') # 미국 ETF 종목
 ```
+
 현재(2019년 8월 기준) 한국에 상장된 ETF 종목은 모두 436종목 전체의 코드와 종목명을 가져옵니다.
+나머지 개별 국가의 ETF 코드와 종목명을 가져옵니다. (미국의 경우 1000개)
 
 # ETF 종목 가격
 개별 ETF 종목의 가격도 DataReader() 함수를 사용하여 모두 다음과 같이 가져올 수 있습니다.
