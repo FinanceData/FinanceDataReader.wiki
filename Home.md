@@ -14,7 +14,7 @@ The main functions are as follows.
 * Symbol listings: KRX (KOSPI, KODAQ, KONEX), NASDAQ, NYSE, AMEX and S&P 500
 * ETF listings and prices: 한국, USA, China, Hong-Kong, Japan, UK, France
 
-주요 지원 내용
+주요 기능
 * 한국거래소(KRX)와 미국3대 거래소(NASDAQ, NYSE, AMEX) 전체 상장종목 리스팅 
 * S&P 500 전체 종목 리스팅 
 * 국가별 ETF 전체 종목 리스팅
@@ -24,7 +24,7 @@ The main functions are as follows.
 # Install
 
 ```bash
-pip install finance_datareader
+pip install finance-datareader
 ```
 
 # Quick Start
