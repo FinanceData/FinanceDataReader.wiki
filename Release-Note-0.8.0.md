@@ -34,6 +34,13 @@ df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', country='HK')
 한번에 5000개 데이터를 가져오므로 약 9년치를 한번에 읽을 수 있습니다.<br>
 (한번에 5000개의 데이터를 가져옵니다. 10년 이상 데이터를 가져오려면 두 번에 나누어 가져오십시오)
 
-도움이 되셨다면 Star를 눌러주세요.
+FinanceDataReader가 이미 설치되어 있다면 다음과 같이 업그레이드 합니다.
+
+```bash
+pip install --upgrade finance-datareader
+```
+
+무료 오픈소스 FinanceDataReader 가 도움이 되셨다면 깃허브의 Star를 눌러주세요. 
+아래 URL에서 후원도 하실 수 있습니다.
 
 https://www.buymeacoffee.com/siZa4t0
