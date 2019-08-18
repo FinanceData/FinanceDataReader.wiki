@@ -12,6 +12,7 @@ The main functions are as follows.
 * Exchanges: USD/KRX, USD/EUR, CNY/KRW ...
 * Cryptocurrency: BTC/USD (Bitfinex), BTC/KRW (Bithumb)
 * Symbol listings: KRX (KOSPI, KODAQ, KONEX), NASDAQ, NYSE, AMEX and S&P 500
+* ETF listings and prices: 한국, USA, China, Hong-Kong, Japan, UK, France
 
 # Install
 
