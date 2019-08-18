@@ -558,6 +558,393 @@ df['Close'].plot()
 ![png](https://i.imgur.com/P52H3DT.png)
 
 
+# ETF 종목 가격
+개별 ETF 종목의 가격도 DataReader() 함수를 사용하여 모두 다음과 같이 가져올 수 있다.
+
+```python
+# 069500 KODEX 200
+df = fdr.DataReader('069500', '2019-01-01')
+df.head(10)
+```
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Open</th>
+      <th>High</th>
+      <th>Low</th>
+      <th>Close</th>
+      <th>Volume</th>
+      <th>Change</th>
+    </tr>
+    <tr>
+      <th>Date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2019-01-02</th>
+      <td>26285</td>
+      <td>26324</td>
+      <td>25700</td>
+      <td>25785</td>
+      <td>4795980</td>
+      <td>-0.011652</td>
+    </tr>
+    <tr>
+      <th>2019-01-03</th>
+      <td>25779</td>
+      <td>25809</td>
+      <td>25505</td>
+      <td>25535</td>
+      <td>5649255</td>
+      <td>-0.009696</td>
+    </tr>
+    <tr>
+      <th>2019-01-04</th>
+      <td>25524</td>
+      <td>25764</td>
+      <td>25455</td>
+      <td>25731</td>
+      <td>10281475</td>
+      <td>0.007676</td>
+    </tr>
+    <tr>
+      <th>2019-01-07</th>
+      <td>26054</td>
+      <td>26290</td>
+      <td>26039</td>
+      <td>26099</td>
+      <td>5700324</td>
+      <td>0.014302</td>
+    </tr>
+    <tr>
+      <th>2019-01-08</th>
+      <td>26108</td>
+      <td>26186</td>
+      <td>25912</td>
+      <td>25927</td>
+      <td>4670564</td>
+      <td>-0.006590</td>
+    </tr>
+    <tr>
+      <th>2019-01-09</th>
+      <td>26034</td>
+      <td>26544</td>
+      <td>26034</td>
+      <td>26462</td>
+      <td>5263421</td>
+      <td>0.020635</td>
+    </tr>
+    <tr>
+      <th>2019-01-10</th>
+      <td>26485</td>
+      <td>26608</td>
+      <td>26383</td>
+      <td>26452</td>
+      <td>5924713</td>
+      <td>-0.000378</td>
+    </tr>
+    <tr>
+      <th>2019-01-11</th>
+      <td>26564</td>
+      <td>26692</td>
+      <td>26476</td>
+      <td>26615</td>
+      <td>5054162</td>
+      <td>0.006162</td>
+    </tr>
+    <tr>
+      <th>2019-01-14</th>
+      <td>26559</td>
+      <td>26589</td>
+      <td>26358</td>
+      <td>26384</td>
+      <td>3546372</td>
+      <td>-0.008679</td>
+    </tr>
+    <tr>
+      <th>2019-01-15</th>
+      <td>26480</td>
+      <td>26927</td>
+      <td>26466</td>
+      <td>26914</td>
+      <td>4744723</td>
+      <td>0.020088</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```python
+# SPDR S&P 500 ETF
+df = fdr.DataReader('SPY', '2019-01-01', '2019-06-30')
+df.head(10)
+```
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Close</th>
+      <th>Open</th>
+      <th>High</th>
+      <th>Low</th>
+      <th>Volume</th>
+      <th>Change</th>
+    </tr>
+    <tr>
+      <th>Date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2019-01-01</th>
+      <td>249.92</td>
+      <td>249.92</td>
+      <td>249.92</td>
+      <td>249.92</td>
+      <td>0.0</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>2019-01-02</th>
+      <td>250.18</td>
+      <td>245.98</td>
+      <td>251.21</td>
+      <td>245.95</td>
+      <td>126930000.0</td>
+      <td>0.0010</td>
+    </tr>
+    <tr>
+      <th>2019-01-03</th>
+      <td>244.21</td>
+      <td>248.23</td>
+      <td>248.57</td>
+      <td>243.67</td>
+      <td>144140000.0</td>
+      <td>-0.0239</td>
+    </tr>
+    <tr>
+      <th>2019-01-04</th>
+      <td>252.39</td>
+      <td>247.59</td>
+      <td>253.11</td>
+      <td>247.17</td>
+      <td>142630000.0</td>
+      <td>0.0335</td>
+    </tr>
+    <tr>
+      <th>2019-01-05</th>
+      <td>252.39</td>
+      <td>252.39</td>
+      <td>252.39</td>
+      <td>252.39</td>
+      <td>0.0</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <th>2019-01-07</th>
+      <td>254.38</td>
+      <td>252.69</td>
+      <td>255.95</td>
+      <td>251.69</td>
+      <td>103140000.0</td>
+      <td>0.0079</td>
+    </tr>
+    <tr>
+      <th>2019-01-08</th>
+      <td>256.77</td>
+      <td>256.82</td>
+      <td>257.31</td>
+      <td>254.00</td>
+      <td>102510000.0</td>
+      <td>0.0094</td>
+    </tr>
+    <tr>
+      <th>2019-01-09</th>
+      <td>257.97</td>
+      <td>257.56</td>
+      <td>258.91</td>
+      <td>256.19</td>
+      <td>95010000.0</td>
+      <td>0.0047</td>
+    </tr>
+    <tr>
+      <th>2019-01-10</th>
+      <td>258.88</td>
+      <td>256.26</td>
+      <td>259.16</td>
+      <td>255.50</td>
+      <td>96820000.0</td>
+      <td>0.0035</td>
+    </tr>
+    <tr>
+      <th>2019-01-11</th>
+      <td>258.98</td>
+      <td>257.68</td>
+      <td>259.01</td>
+      <td>257.03</td>
+      <td>73860000.0</td>
+      <td>0.0004</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+한국을 제외한 나머지 국가의 경우 국가코드를 지정해주는 것을 추천한다.
+
+종목 코드가 숫자로만 구성된 경우 국내 종목을 우선 찾으므로, 국가 코드를 지정해 주어야 한다.
+한국, 중국, 홍콩, 일본 등은 종목 코드가 숫자로 되어 있다.
+
+* 'KR': 한국 (기본값)
+* 'US': 미국
+* 'CN': 중국
+* 'HK': 홍콩
+* 'JP': 일본
+* 'UK': 영국
+* 'FR': 프랑스
+
+```python
+# 홍콩 7500: CSOP Hang Seng Index Daily (-2x) Inverse
+df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', country='HK')
+df.head(10)
+```
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Close</th>
+      <th>Open</th>
+      <th>High</th>
+      <th>Low</th>
+      <th>Volume</th>
+      <th>Change</th>
+    </tr>
+    <tr>
+      <th>Date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2019-05-29</th>
+      <td>7.22</td>
+      <td>7.24</td>
+      <td>7.25</td>
+      <td>7.12</td>
+      <td>29560000.0</td>
+      <td>0.0112</td>
+    </tr>
+    <tr>
+      <th>2019-05-30</th>
+      <td>7.27</td>
+      <td>7.22</td>
+      <td>7.33</td>
+      <td>7.17</td>
+      <td>24100000.0</td>
+      <td>0.0069</td>
+    </tr>
+    <tr>
+      <th>2019-05-31</th>
+      <td>7.40</td>
+      <td>7.32</td>
+      <td>7.41</td>
+      <td>7.25</td>
+      <td>27730000.0</td>
+      <td>0.0179</td>
+    </tr>
+    <tr>
+      <th>2019-06-03</th>
+      <td>7.41</td>
+      <td>7.50</td>
+      <td>7.50</td>
+      <td>7.34</td>
+      <td>37710000.0</td>
+      <td>0.0014</td>
+    </tr>
+    <tr>
+      <th>2019-06-04</th>
+      <td>7.46</td>
+      <td>7.37</td>
+      <td>7.51</td>
+      <td>7.36</td>
+      <td>21010000.0</td>
+      <td>0.0067</td>
+    </tr>
+    <tr>
+      <th>2019-06-05</th>
+      <td>7.37</td>
+      <td>7.33</td>
+      <td>7.43</td>
+      <td>7.26</td>
+      <td>33080000.0</td>
+      <td>-0.0121</td>
+    </tr>
+    <tr>
+      <th>2019-06-06</th>
+      <td>7.34</td>
+      <td>7.37</td>
+      <td>7.41</td>
+      <td>7.32</td>
+      <td>14450000.0</td>
+      <td>-0.0041</td>
+    </tr>
+    <tr>
+      <th>2019-06-10</th>
+      <td>6.97</td>
+      <td>7.26</td>
+      <td>7.26</td>
+      <td>6.96</td>
+      <td>42890000.0</td>
+      <td>-0.0504</td>
+    </tr>
+    <tr>
+      <th>2019-06-11</th>
+      <td>6.89</td>
+      <td>6.96</td>
+      <td>6.98</td>
+      <td>6.84</td>
+      <td>25710000.0</td>
+      <td>-0.0115</td>
+    </tr>
+    <tr>
+      <th>2019-06-12</th>
+      <td>7.14</td>
+      <td>6.97</td>
+      <td>7.17</td>
+      <td>6.96</td>
+      <td>31630000.0</td>
+      <td>0.0363</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
 # 한국 지수
 심볼 | 설명
 ---------- | ---------------
