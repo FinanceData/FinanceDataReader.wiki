@@ -22,8 +22,11 @@ df_etf = fdr.EtfListing('KR') # 'KR' 생략가능
 df = fdr.DataReader('069500', '2019-01-01') # 2019년 1월 1일부터 현재까지
 
 # SPDR S&P 500 ETF
-df = fdr.DataReader('SPY', '2019-01-01', '2019-06-30') 2019-01-01부터 2019-06-30까지 S&P500 ETF
+df = fdr.DataReader('SPY', '2019-01-01', '2019-06-30')
 
 # 홍콩 7500: CSOP Hang Seng Index Daily (-2x) Inverse
 df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', country='HK')
 ```
+
+한번에 5000개 데이터를 가져오므로 약 9년치를 한번에 읽을 수 있습니다.<br>
+(한번에 5000개의 데이터를 가져옵니다. 10년 이상 데이터를 가져오려면 두번에 나누어 가져오십시오)
