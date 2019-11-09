@@ -1,3 +1,4 @@
+* 2019-11-10 [[Release Note 0.8.2]]
 * 2019-08-19 [[Release Note 0.8.0]]
 * 2018-12-24 [[Release Note 0.7.1]]
 * 2018-08-08 [[Release Note 0.6.0]]
