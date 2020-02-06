@@ -22,47 +22,62 @@ The main functions are as follows.
 * 각종 지수, 환율, 암호화폐, 상품, 선물 가격 데이터
 
 # Install
-
+install
 ```bash
 pip install finance-datareader
 ```
 
-# Quick Start
+upgrade
+```bash
+pip install -U finance-datareader
+```
 
+
+# Quick Start
 ```python
 import FinanceDataReader as fdr
 
 # Apple(AAPL), 2017-01-01 ~ Now
 df = fdr.DataReader('AAPL', '2017')
 
+# Ford(F), 1980-01-01 ~ 2019-12-30 (40 years)
+df = fdr.DataReader('F', '1980-01-01', '2019-12-30')
+
 # AMAZON(AMZN), 2017
-df = fdr.DataReader('AMZN', '2017-01-01', '2017-12-31')
+df = fdr.DataReader('AMZN', '2017-01-01', '2019-12-31')
 
 # Samsung(005930), 1992-01-01 ~ 2018-10-31
-df = fdr.DataReader('068270', '1992-01-01', '2018-10-31')
+df = fdr.DataReader('068270', '1992-01-01', '2019-10-31')
 
 # country code: ex) 000150: Doosan(KR), Yihua Healthcare(CN)
-df = fdr.DataReader('000150', '2018-01-01', '2018-10-30') # default: 'KR' 
-df = fdr.DataReader('000150', '2018-01-01', '2018-10-30', country='KR')
-df = fdr.DataReader('000150', '2018-01-01', '2018-10-30', country='CN')
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30') # KRX
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='KRX') # KRX
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='SZSE') # SZSE
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='심천') # SZSE
 
-# KOSPI index, 2015~Now
-df = fdr.DataReader('KS11', '2015-01-01')
+# KRX delisting stock data 상장폐지 종목 데이터 (상장일~상장폐지일)
+df = fdr.DataReader('036360', exchange='krx-delisting')
 
-# Dow Jones Industrial(DJI), 2015년~Now
-df = fdr.DataReader('DJI', '2015-01-01')
+# KOSPI index, 2015 ~ Now
+ks11 = fdr.DataReader('KS11', '2015-01-01')
+
+# Dow Jones Industrial(DJI), 2015 ~ Now
+dji = fdr.DataReader('DJI', '2015-01-01')
 
 # USD/KRW, 1995~Now
-df = fdr.DataReader('USD/KRW', '1995-01-01')
+usdkrw = fdr.DataReader('USD/KRW', '1995-01-01')
 
 # Bitcoin KRW price (Bithumbs), 2016 ~ Now
-df = fdr.DataReader('BTC/KRW', '2016-01-01')
+btc = fdr.DataReader('BTC/KRW', '2016-01-01')
 
 # KRX stock symbol list and names
-df_krx = fdr.StockListing('KRX')
+krx = fdr.StockListing('KRX')
+
+# KRX stock delisting symbol list and names 상장폐지 종목 전체 리스트
+krx_delisting = fdr.StockListing('KRX-DELISTING')
 
 # S&P 500 symbol list
-df_spx = fdr.StockListing('S&P500')
+sp500 = fdr.StockListing('S&P500')
 ```
 
 ## Using FinanceDataReader
