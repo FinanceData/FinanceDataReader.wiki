@@ -91,8 +91,8 @@ sp500 = fdr.StockListing('S&P500')
 ```
 
 ## Using FinanceDataReader
-* [Users-Guide](https://github.com/FinanceData/FinanceDataReader/wiki/Users-Guide)
-* [Quick-Reference (Symbol List)](https://github.com/FinanceData/FinanceDataReader/wiki/Quick-Reference)
+* 사용자 안내서 [Users-Guide](https://github.com/FinanceData/FinanceDataReader/wiki/Users-Guide)
+* 퀵 레퍼런스 [Quick-Reference (Symbol List)](https://github.com/FinanceData/FinanceDataReader/wiki/Quick-Reference)
 
 ## FinanceDataReader Notebooks
 * [S&P500 가격 데이터 수집과 수익률 분석](https://nbviewer.jupyter.org/710b8f0a4bd9a8df91ae1be6c7e838b1) S&P500 Stock Price data and Returns analysis
