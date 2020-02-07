@@ -1,1 +1,1 @@
-#### 2018,2019 [FinanceData.KR](FinanceData.KR)
+#### 2018-2020 [FinanceData.KR](http://financedata.kr) | [facebook.com/financedata](http://facebook.com/financedata)
