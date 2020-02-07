@@ -11,8 +11,8 @@ krx_delisting = fdr.StockListing('KRX-DELISTING')
 df = fdr.DataReader('036360', exchange='KRX-DELISTING')
 
 # 3. 거래소 지정하여 가격 데이터 조회
-df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='SZSE') # 심천거래소(SZSE)
-df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', exchange='HKEX') # 홍콩거래소(HKEX)
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='SZSE') # 심천거래소
+df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', exchange='HKEX') # 홍콩거래소
 
 # 4. 기간에 제한없이 데이터를 읽어옵니다
 df = fdr.DataReader('F', '1980-01-01', '2020-12-31') # 포드(F) 40년 데이터
