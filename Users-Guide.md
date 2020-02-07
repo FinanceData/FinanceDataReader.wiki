@@ -1,36 +1,56 @@
 
-# FinanceDataReader Users Guide
+# FinanceDataReader 사용자 안내서
 
 <img src="https://i.imgur.com/r0YE5Xs.png"> 
 
-한국 주식 가격, 미국주식 가격, 지수, 환율, 암호화폐 가격, 종목 리스팅 등 금융 데이터 수집 라이브러리
+`FinanceDataReader`는 한국, 미국 글로벌 시장의 금융상품 가격 데이터(주식, 지수, 환율, 선물 등)와 종목 리스팅 등 금융 데이터 수집과 분석을 위한 오픈소스 라이브러리 입니다.
 
-<!-- TEASER_END -->
-### 2018,2019 FinanceData.KR
+#### 2018-2020 [FinanceData.KR](http://financedata.kr) | [facebook.com/financedata](http://facebook.com/financedata)
+
+
+```python
+#  차트 설정
+%matplotlib inline
+import matplotlib.pyplot as plt
+
+plt.rcParams["font.family"] = 'nanummyeongjo'
+plt.rcParams["figure.figsize"] = (14,4)
+plt.rcParams['lines.linewidth'] = 2
+plt.rcParams["axes.grid"] = True
+```
 
 # 개요
+금융투자 데이터를 다루는데 가장 기본이 되는 데이터는 거래소별 전체 종목 코드와 가격 데이터입니다. 
+`FinanceDataReader`는 금융 데이터에 관심이 많은 개인, 금융투자 종사자 혹은 개인투자자를 위해 만들어진 오픈소스 라이브러리 입니다.
+다양한 데이터 소스로 부터 가격 데이터를 손쉽게 가져오기 위한 목적으로 만들어졌으며 백테스트, 가격 분석, 시장 모니터링 등에 사용할 수 있습니다. 
 
-금융 데이터를 다루는데 가장 기본이 되는 데이터는 거래소별 전체 종목 코드와 가격 데이터 이다.
-
-[pandas-datareader](https://pandas-datareader.readthedocs.io) 는 잘 구성된 시계열 데이터 수집 라이브러리로 사용이 간편하고 다양한 시계열 데이터를 수집할 수 있다는 장점이 있다.  (현재 버전 : pandas_datareader 0.6.0) 하지만, 거래소별(KRX, NASDAQ, NYSE 등) 전체 종목 코드(ticker symbol)를 가져오는 기능이 없으며, 야후 파이낸스가 더 이상지원되지 않고(deprecated), 구글 파이낸스는 UNSTABLE_WARNING + RemoteDataError 를 낸다. 
-
-FinanceDataReader는 [pandas-datareader](https://pandas-datareader.readthedocs.io) 를 대체하기 보다 보완하기 위한 목적으로 만들어졌다. 주요한 기능은 다음과 같다.
+다음과 같은 데이터를 손쉽게 가져올 수 있습니다.
 
 ### 종목 코드
-* 거래소별 전체 종목코드: KRX (KOSPI, KODAQ, KONEX), NASDAQ, NYSE, AMEX, S&P 500
+* 거래소별 전체 종목 리스트: 'KRX' ('KOSPI', 'KODAQ', 'KONEX'), 'NASDAQ', 'NYSE', 'AMEX' and 'S&P500'
+* 한국거래소(KRX) 상장폐지종목 리스트: 'KRX-DELISTING'
 
 ### 가격 데이터
-* 해외주식 가격 데이터: AAPL(애플), AMZN(아마존), GOOG(구글) 등
-* 국내주식 가격 데이터: 005930(삼성전자), 091990(셀트리온헬스케어) 등
-* 각종 지수: KS11(코스피지수), KQ11(코스닥지수), DJI(다우지수), IXIC(나스닥 지수), US500(S&P 5000)
-* 환율 데이터: USD/KRX (원달러 환율), USD/EUR(달러당 유로화 환율), CNY/KRW: 위엔화 원화 환율
-* 암호화폐 가격: BTC/USD (비트코인 달러 가격, Bitfinex), BTC/KRW (비트코인 원화 가격, 빗썸)
-
+* 국내주식 가격 데이터: '005930'(삼성전자), '091990'(셀트리온헬스케어) 등
+* 해외주식 가격 데이터: 'AAPL'(애플), 'AMZN'(아마존), 'GOOG'(구글) 등
+* 국내 상장폐지 종목 과거 가격 데이터
+* 시장별 종목 가격 데이터: 'KRX'(한국거래소), 'NASDAQ'(나스닥), 'NYSE'(뉴욕증권거래소), 
+'AMEX'(미국증권거래소), 'SSE'(상해), 'SZSE'(심천), 'HKEX'(홍콩), 'TSE'(도쿄)
+* ETF 종목 리스트: 국가별('KR', 'US', 'JP' 등) 
+* 각종 지수: 'KS11'(코스피지수), 'KQ11'(코스닥지수), 'DJI'(다우지수), 'IXIC'(나스닥 지수), 'US500'(S&P 5000)
+* 환율 데이터: 'USD/KRX' (원달러 환율), 'USD/EUR'(달러당 유로화 환율), 'CNY/KRW': 위엔화 원화 환율
+* 암호화폐 가격: 'BTC/USD' (비트코인 달러 가격, Bitfinex), 'BTC/KRW' (비트코인 원화 가격, 빗썸)
 
 # 설치
 
+새로 설치
 ```bash
-pip install -U finance_datareader
+pip install finance-datareader
+```
+
+업데이트 (이미 설치하신 분이 최신 버전을 설치하시려면)
+```bash
+pip install -U finance-datareader
 ```
 
 # 사용
@@ -38,40 +58,54 @@ pip install -U finance_datareader
 
 ```python
 import FinanceDataReader as fdr
+
+fdr.__version__
 ```
 
+
+
+
+    '0.9.1'
+
+
+
 # 거래소별 상장 종목 리스트
-종목 데이터 전체를 얻기 위해 사용할 수 있는 거래소 심볼은 다음과 같다
+종목 데이터 전체를 얻기 위해 사용할 수 있는 거래소 심볼은 다음과 같습니다.
 
 ### 한국
 
 심볼 | 거래소
 --------|---------
-KRX | KRX 종목 전체
-KOSPI | KOSPI 종목   
-KOSDAQ  | KOSDAQ 종목 
-KONEX  | KONEX 종목
+`KRX` | KRX 종목 전체
+`KOSPI` | KOSPI 종목   
+`KOSDAQ`  | KOSDAQ 종목 
+`KONEX`  | KONEX 종목
+`KRX-DELISTING` | KRX상장폐지종목
 
+※ KRX는 KOSPI,KOSDAQ,KONEX 모두 포함합니다.
 
 ### 미국
 심볼 | 거래소 |
 --------|---------
-NASDAQ | 나스닥 종목 
-NYSE  |뉴욕 증권거래소 종목	 
-AMEX  | AMEX 종목  
-SP500 | S&P 500 종목 
+`NASDAQ` | 나스닥 종목 
+`NYSE`  |뉴욕 증권거래소 종목	 
+`AMEX`  | AMEX 종목  
+`S&P500` | S&P 500 종목 
 
 
-※ KRX는 KOSPI,KOSDAQ,KONEX 모두 포함
+
 
 
 ```python
 import FinanceDataReader as fdr
 
 # 한국거래소 상장종목 전체
-df_krx = fdr.StockListing('KRX')
-df_krx.head()
+krx = fdr.StockListing('KRX')
+krx.head()
 ```
+
+
+
 
 <div>
 <table border="1" class="dataframe">
@@ -87,17 +121,17 @@ df_krx.head()
   <tbody>
     <tr>
       <th>0</th>
-      <td>001040</td>
-      <td>CJ</td>
-      <td>기타 금융업</td>
-      <td>지주회사</td>
+      <td>155660</td>
+      <td>DSR</td>
+      <td>1차 비철금속 제조업</td>
+      <td>합섬섬유로프</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>011150</td>
-      <td>CJ씨푸드</td>
-      <td>기타 식품 제조업</td>
-      <td>수산물(어묵,맛살)가공품 도매,원양수산업,수출입</td>
+      <td>001250</td>
+      <td>GS글로벌</td>
+      <td>상품 종합 도매업</td>
+      <td>수출입업(시멘트,철강금속,전기전자,섬유,기계화학),상품중개,광업,채석업/하수처리 서...</td>
     </tr>
     <tr>
       <th>2</th>
@@ -108,17 +142,17 @@ df_krx.head()
     </tr>
     <tr>
       <th>3</th>
-      <td>001390</td>
-      <td>KG케미칼</td>
-      <td>기초 화학물질 제조업</td>
-      <td>콘크리트혼화제, 비료, 친환경농자재, 수처리제</td>
+      <td>011070</td>
+      <td>LG이노텍</td>
+      <td>전자부품 제조업</td>
+      <td>기타 전자부품 제조업</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>010060</td>
-      <td>OCI</td>
-      <td>기초 화학물질 제조업</td>
-      <td>타르제품,카본블랙,무수프탈산,농약원제,석탄화학제품,정밀화학제품,플라스틱창호재 제조,판매</td>
+      <td>010120</td>
+      <td>LS산전</td>
+      <td>전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업</td>
+      <td>고압기기,저압기기,변압기,배전반,PLC,인버터,빌딩설비,공조기,건축배관,자동화기기 ...</td>
     </tr>
   </tbody>
 </table>
@@ -128,11 +162,15 @@ df_krx.head()
 
 
 ```python
-len(df_krx)
+# 한국거래소(KRX)의 전체 상장종목 수
+len(krx)
 ```
-```
-2258
-```
+
+
+
+
+    2355
+
 
 
 
@@ -140,8 +178,8 @@ len(df_krx)
 import FinanceDataReader as fdr
 
 # S&P 500 종목 전체
-df_spx = fdr.StockListing('S&P500')
-df_spx.head()
+sp500 = fdr.StockListing('S&P500')
+sp500.head()
 ```
 
 
@@ -199,16 +237,23 @@ df_spx.head()
 </div>
 
 
+
+
 ```python
-len(df_spx)
-```
-```
-505
+# S&P500의 종목수: S&P500 종목수는 500개가 아니라 2개의 클래스를 가진 종목들이 있어서 505개 입니다.
+len(sp500)
 ```
 
+
+
+
+    505
+
+
+
 # ETF 종목 리스트
-국가(country)별 ETF 종목 리스트를 가져온다.
-지원하는 국가는 다음과 같으며 기본값은 'KR'(한국)이다.
+국가별 ETF 종목 리스트를 가져옵니다.
+지원하는 국가는 다음과 같으며 지정하지 않는 경우 기본값은 'KR'(한국) 입니다.
 
 * 'KR': 한국 (기본값)
 * 'US': 미국
@@ -218,10 +263,15 @@ len(df_spx)
 * 'UK': 영국
 * 'FR': 프랑스
 
+
+
 ```python
 df_etf = fdr.EtfListing('KR')
 df_etf.head(10)
 ```
+
+
+
 
 <div>
 <table border="1" class="dataframe">
@@ -250,55 +300,60 @@ df_etf.head(10)
     </tr>
     <tr>
       <th>3</th>
-      <td>153130</td>
-      <td>KODEX 단기채권</td>
+      <td>278540</td>
+      <td>KODEX MSCI Korea TR</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>148020</td>
-      <td>KBSTAR 200</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>233740</td>
-      <td>KODEX 코스닥150 레버리지</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>273130</td>
-      <td>KODEX 종합채권(AA-이상)액티브</td>
-    </tr>
-    <tr>
-      <th>7</th>
       <td>102780</td>
       <td>KODEX 삼성그룹</td>
     </tr>
     <tr>
-      <th>8</th>
+      <th>5</th>
+      <td>148020</td>
+      <td>KBSTAR 200</td>
+    </tr>
+    <tr>
+      <th>6</th>
       <td>278530</td>
       <td>KODEX 200TR</td>
     </tr>
     <tr>
+      <th>7</th>
+      <td>310970</td>
+      <td>TIGER MSCI Korea TR</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>153130</td>
+      <td>KODEX 단기채권</td>
+    </tr>
+    <tr>
       <th>9</th>
-      <td>214980</td>
-      <td>KODEX 단기채권PLUS</td>
+      <td>273130</td>
+      <td>KODEX 종합채권(AA-이상)액티브</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-현재 한국에 상장된 ETF 종목은 모두 436종목 이다. 
+
+
 
 ```python
+# 현재 한국에 상장된 ETF 종목은 모두 451종목 입니다.
 len(df_etf)
 ```
-```
-436
-```
+
+
+
+
+    451
+
 
 
 # 가격 데이터 - 국내주식
-단축 코드(6자리)를 사용.
+국내 주식의 가격 데이터는 모두 단축 코드(6자리)를 사용하여 조회합니다. 가격 데이터는 모두 수정가격(Adjusted Price)입니다.
 
 * 코스피 종목: 068270(셀트리온), 005380(현대차)  등
 * 코스닥 종목: 215600(신라젠), 151910(나노스) 등
@@ -307,17 +362,19 @@ len(df_etf)
 ```python
 import FinanceDataReader as fdr
 
-# 신라젠, 2018년
-df = fdr.DataReader('215600', '2018-01-01')
-df.head(10)
+# 신라젠(215600), 2018년
+df = fdr.DataReader('215600', '2018-01-01') # 2018-01-01 ~ 현재
+df.head()
 ```
+
+
+
 
 <div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>Date</th>
       <th>Open</th>
       <th>High</th>
       <th>Low</th>
@@ -327,7 +384,6 @@ df.head(10)
     </tr>
     <tr>
       <th>Date</th>
-      <th></th>
       <th></th>
       <th></th>
       <th></th>
@@ -339,7 +395,6 @@ df.head(10)
   <tbody>
     <tr>
       <th>2018-01-02</th>
-      <td>2018-01-02</td>
       <td>95900</td>
       <td>104000</td>
       <td>93300</td>
@@ -349,7 +404,6 @@ df.head(10)
     </tr>
     <tr>
       <th>2018-01-03</th>
-      <td>2018-01-03</td>
       <td>102600</td>
       <td>104900</td>
       <td>99500</td>
@@ -359,7 +413,6 @@ df.head(10)
     </tr>
     <tr>
       <th>2018-01-04</th>
-      <td>2018-01-04</td>
       <td>102600</td>
       <td>104000</td>
       <td>92200</td>
@@ -369,7 +422,6 @@ df.head(10)
     </tr>
     <tr>
       <th>2018-01-05</th>
-      <td>2018-01-05</td>
       <td>85800</td>
       <td>101200</td>
       <td>85700</td>
@@ -379,7 +431,6 @@ df.head(10)
     </tr>
     <tr>
       <th>2018-01-08</th>
-      <td>2018-01-08</td>
       <td>98000</td>
       <td>98400</td>
       <td>92500</td>
@@ -387,83 +438,131 @@ df.head(10)
       <td>6352776</td>
       <td>-0.062000</td>
     </tr>
-    <tr>
-      <th>2018-01-09</th>
-      <td>2018-01-09</td>
-      <td>96500</td>
-      <td>119200</td>
-      <td>93800</td>
-      <td>109000</td>
-      <td>12734902</td>
-      <td>0.162047</td>
+  </tbody>
+</table>
+</div>
+
+
+
+
+```python
+df.tail()
+```
+
+
+
+
+<div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Open</th>
+      <th>High</th>
+      <th>Low</th>
+      <th>Close</th>
+      <th>Volume</th>
+      <th>Change</th>
     </tr>
     <tr>
-      <th>2018-01-10</th>
-      <td>2018-01-10</td>
-      <td>105000</td>
-      <td>107300</td>
-      <td>97800</td>
-      <td>98000</td>
-      <td>6588397</td>
-      <td>-0.100917</td>
+      <th>Date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2020-02-03</th>
+      <td>12600</td>
+      <td>13400</td>
+      <td>12450</td>
+      <td>13150</td>
+      <td>2577917</td>
+      <td>0.011538</td>
     </tr>
     <tr>
-      <th>2018-01-11</th>
-      <td>2018-01-11</td>
-      <td>97600</td>
-      <td>100600</td>
-      <td>95200</td>
-      <td>96700</td>
-      <td>4115386</td>
-      <td>-0.013265</td>
+      <th>2020-02-04</th>
+      <td>13250</td>
+      <td>13750</td>
+      <td>13200</td>
+      <td>13650</td>
+      <td>1739670</td>
+      <td>0.038023</td>
     </tr>
     <tr>
-      <th>2018-01-12</th>
-      <td>2018-01-12</td>
-      <td>99800</td>
-      <td>103300</td>
-      <td>97100</td>
-      <td>98100</td>
-      <td>6806596</td>
-      <td>0.014478</td>
+      <th>2020-02-05</th>
+      <td>13750</td>
+      <td>14050</td>
+      <td>11600</td>
+      <td>12450</td>
+      <td>5292116</td>
+      <td>-0.087912</td>
     </tr>
     <tr>
-      <th>2018-01-15</th>
-      <td>2018-01-15</td>
-      <td>101400</td>
-      <td>107500</td>
-      <td>99000</td>
-      <td>103900</td>
-      <td>7308122</td>
-      <td>0.059123</td>
+      <th>2020-02-06</th>
+      <td>12000</td>
+      <td>12900</td>
+      <td>11650</td>
+      <td>12650</td>
+      <td>5028799</td>
+      <td>0.016064</td>
+    </tr>
+    <tr>
+      <th>2020-02-07</th>
+      <td>12700</td>
+      <td>14800</td>
+      <td>12300</td>
+      <td>13050</td>
+      <td>12577686</td>
+      <td>0.031621</td>
     </tr>
   </tbody>
 </table>
 </div>
 
 
+
+
 ```python
 import FinanceDataReader as fdr
 
-# 셀트리온, 2017년~현재
+# 셀트리온, 2017-01-01 ~ 현재
 df = fdr.DataReader('068270', '2017-01-01')
 df['Close'].plot()
 ```
-![png](https://i.imgur.com/rVkKnn7.png)
+
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0ba82dd2d0>
+
+
+
+
+![png](https://i.imgur.com/R4IF2MM.png)
+
 
 # 가격 데이터 - 미국 주식
-티커를 사용. 예를 들어, 'AAPL'(애플), 'AMZN'(아마존), 'GOOG'(구글)
 
 
 ```python
 import FinanceDataReader as fdr
 
 # 애플(AAPL), 2018-01-01 ~ 2018-03-30
-df = fdr.DataReader('AAPL', '2018-01-01', '2018-03-30')
+df = fdr.DataReader('AAPL', '2018-01-01', '2020-01-30')
 df.tail()
 ```
 
+
+
+
 <div>
+
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -487,79 +586,131 @@ df.tail()
   </thead>
   <tbody>
     <tr>
-      <th>2018-03-23</th>
-      <td>164.94</td>
-      <td>168.39</td>
-      <td>169.92</td>
-      <td>164.94</td>
-      <td>41030000.0</td>
-      <td>-0.0232</td>
+      <th>2020-01-24</th>
+      <td>318.31</td>
+      <td>320.25</td>
+      <td>323.33</td>
+      <td>317.52</td>
+      <td>36630000.0</td>
+      <td>-0.0029</td>
     </tr>
     <tr>
-      <th>2018-03-26</th>
-      <td>172.77</td>
-      <td>168.07</td>
-      <td>173.10</td>
-      <td>166.44</td>
-      <td>37540000.0</td>
-      <td>0.0475</td>
+      <th>2020-01-27</th>
+      <td>308.95</td>
+      <td>310.06</td>
+      <td>311.77</td>
+      <td>304.88</td>
+      <td>40490000.0</td>
+      <td>-0.0294</td>
     </tr>
     <tr>
-      <th>2018-03-27</th>
-      <td>168.34</td>
-      <td>173.68</td>
-      <td>175.15</td>
-      <td>166.92</td>
-      <td>40920000.0</td>
-      <td>-0.0256</td>
+      <th>2020-01-28</th>
+      <td>317.69</td>
+      <td>312.60</td>
+      <td>318.40</td>
+      <td>312.19</td>
+      <td>40560000.0</td>
+      <td>0.0283</td>
     </tr>
     <tr>
-      <th>2018-03-28</th>
-      <td>166.48</td>
-      <td>167.25</td>
-      <td>170.02</td>
-      <td>165.19</td>
-      <td>41670000.0</td>
-      <td>-0.0110</td>
+      <th>2020-01-29</th>
+      <td>324.34</td>
+      <td>324.45</td>
+      <td>327.85</td>
+      <td>321.38</td>
+      <td>54150000.0</td>
+      <td>0.0209</td>
     </tr>
     <tr>
-      <th>2018-03-29</th>
-      <td>167.78</td>
-      <td>167.81</td>
-      <td>171.75</td>
-      <td>166.90</td>
-      <td>38400000.0</td>
-      <td>0.0078</td>
+      <th>2020-01-30</th>
+      <td>323.87</td>
+      <td>320.54</td>
+      <td>324.09</td>
+      <td>318.75</td>
+      <td>31690000.0</td>
+      <td>-0.0014</td>
     </tr>
   </tbody>
 </table>
 </div>
 
 
+
+
 ```python
 import FinanceDataReader as fdr
 
-# 애플(AAPL), 2017년
+# 애플(AAPL), 2017-01-01 ~ 현재
 df = fdr.DataReader('AAPL', '2017')
 df['Close'].plot()
 ```
 
-![png](https://i.imgur.com/GD4fGlr.png)
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9f1777d0>
+
+
+
+
+![png](https://i.imgur.com/BaN3lpz.png)
+
 
 
 ```python
 import FinanceDataReader as fdr
 
-# 아마존(AMZN), 2010~현재
+# 아마존(AMZN), 2010-01-01 ~ 현재
 df = fdr.DataReader('AMZN', '2010')
 df['Close'].plot()
 ```
 
-![png](https://i.imgur.com/P52H3DT.png)
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0ba83afc10>
+
+
+
+
+![png](https://i.imgur.com/dplguz0.png)
+
+
+
+```python
+# 기간에 상관없이 데이터를 읽어 옵니다 ('F'포드, 1980-01-01 ~ 2020-12-31, 40년 데이터)
+import FinanceDataReader as fdr
+
+df = fdr.DataReader('F', '1980-01-01', '2020-12-31')
+len(df)
+```
+
+
+
+
+    10060
+
+
+
+
+```python
+df['Close'].plot()
+```
+
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e930b10>
+
+
+
+
+![png](https://i.imgur.com/B1PPZkZ.png)
 
 
 # ETF 종목 가격
-개별 ETF 종목의 가격도 DataReader() 함수를 사용하여 모두 다음과 같이 가져올 수 있다.
+개별 ETF 종목의 가격도 DataReader() 함수를 사용하여 다음과 같이 가져올 수 있습니다.
+
 
 ```python
 # 069500 KODEX 200
@@ -567,7 +718,11 @@ df = fdr.DataReader('069500', '2019-01-01')
 df.head(10)
 ```
 
+
+
+
 <div>
+
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -592,103 +747,109 @@ df.head(10)
   <tbody>
     <tr>
       <th>2019-01-02</th>
-      <td>26285</td>
-      <td>26324</td>
-      <td>25700</td>
-      <td>25785</td>
+      <td>26173</td>
+      <td>26212</td>
+      <td>25591</td>
+      <td>25677</td>
       <td>4795980</td>
-      <td>-0.011652</td>
+      <td>-0.011625</td>
     </tr>
     <tr>
       <th>2019-01-03</th>
-      <td>25779</td>
-      <td>25809</td>
-      <td>25505</td>
-      <td>25535</td>
+      <td>25670</td>
+      <td>25700</td>
+      <td>25397</td>
+      <td>25428</td>
       <td>5649255</td>
-      <td>-0.009696</td>
+      <td>-0.009697</td>
     </tr>
     <tr>
       <th>2019-01-04</th>
-      <td>25524</td>
-      <td>25764</td>
-      <td>25455</td>
-      <td>25731</td>
+      <td>25416</td>
+      <td>25655</td>
+      <td>25347</td>
+      <td>25623</td>
       <td>10281475</td>
-      <td>0.007676</td>
+      <td>0.007669</td>
     </tr>
     <tr>
       <th>2019-01-07</th>
-      <td>26054</td>
-      <td>26290</td>
-      <td>26039</td>
-      <td>26099</td>
+      <td>25944</td>
+      <td>26178</td>
+      <td>25929</td>
+      <td>25989</td>
       <td>5700324</td>
-      <td>0.014302</td>
+      <td>0.014284</td>
     </tr>
     <tr>
       <th>2019-01-08</th>
-      <td>26108</td>
-      <td>26186</td>
-      <td>25912</td>
-      <td>25927</td>
+      <td>25998</td>
+      <td>26076</td>
+      <td>25802</td>
+      <td>25819</td>
       <td>4670564</td>
-      <td>-0.006590</td>
+      <td>-0.006541</td>
     </tr>
     <tr>
       <th>2019-01-09</th>
-      <td>26034</td>
-      <td>26544</td>
-      <td>26034</td>
-      <td>26462</td>
+      <td>25924</td>
+      <td>26432</td>
+      <td>25924</td>
+      <td>26351</td>
       <td>5263421</td>
-      <td>0.020635</td>
+      <td>0.020605</td>
     </tr>
     <tr>
       <th>2019-01-10</th>
-      <td>26485</td>
-      <td>26608</td>
-      <td>26383</td>
-      <td>26452</td>
+      <td>26373</td>
+      <td>26496</td>
+      <td>26271</td>
+      <td>26341</td>
       <td>5924713</td>
-      <td>-0.000378</td>
+      <td>-0.000379</td>
     </tr>
     <tr>
       <th>2019-01-11</th>
-      <td>26564</td>
-      <td>26692</td>
-      <td>26476</td>
-      <td>26615</td>
+      <td>26452</td>
+      <td>26579</td>
+      <td>26364</td>
+      <td>26503</td>
       <td>5054162</td>
-      <td>0.006162</td>
+      <td>0.006150</td>
     </tr>
     <tr>
       <th>2019-01-14</th>
-      <td>26559</td>
-      <td>26589</td>
-      <td>26358</td>
-      <td>26384</td>
+      <td>26447</td>
+      <td>26477</td>
+      <td>26246</td>
+      <td>26274</td>
       <td>3546372</td>
-      <td>-0.008679</td>
+      <td>-0.008641</td>
     </tr>
     <tr>
       <th>2019-01-15</th>
-      <td>26480</td>
-      <td>26927</td>
-      <td>26466</td>
-      <td>26914</td>
+      <td>26368</td>
+      <td>26813</td>
+      <td>26354</td>
+      <td>26801</td>
       <td>4744723</td>
-      <td>0.020088</td>
+      <td>0.020058</td>
     </tr>
   </tbody>
 </table>
 </div>
+
+
+
 
 ```python
 # SPDR S&P 500 ETF
 df = fdr.DataReader('SPY', '2019-01-01', '2019-06-30')
 df.head(10)
 ```
+
+
+
 
 <div>
 <table border="1" class="dataframe">
@@ -713,15 +874,6 @@ df.head(10)
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <th>2019-01-01</th>
-      <td>249.92</td>
-      <td>249.92</td>
-      <td>249.92</td>
-      <td>249.92</td>
-      <td>0.0</td>
-      <td>0.0000</td>
-    </tr>
     <tr>
       <th>2019-01-02</th>
       <td>250.18</td>
@@ -748,15 +900,6 @@ df.head(10)
       <td>247.17</td>
       <td>142630000.0</td>
       <td>0.0335</td>
-    </tr>
-    <tr>
-      <th>2019-01-05</th>
-      <td>252.39</td>
-      <td>252.39</td>
-      <td>252.39</td>
-      <td>252.39</td>
-      <td>0.0</td>
-      <td>0.0000</td>
     </tr>
     <tr>
       <th>2019-01-07</th>
@@ -803,28 +946,66 @@ df.head(10)
       <td>73860000.0</td>
       <td>0.0004</td>
     </tr>
+    <tr>
+      <th>2019-01-14</th>
+      <td>257.40</td>
+      <td>256.86</td>
+      <td>258.30</td>
+      <td>256.41</td>
+      <td>70910000.0</td>
+      <td>-0.0061</td>
+    </tr>
+    <tr>
+      <th>2019-01-15</th>
+      <td>260.35</td>
+      <td>257.82</td>
+      <td>260.70</td>
+      <td>257.81</td>
+      <td>85210000.0</td>
+      <td>0.0115</td>
+    </tr>
   </tbody>
 </table>
 </div>
 
-한국을 제외한 나머지 국가의 경우 국가코드를 지정해주는 것을 추천한다.
 
-종목 코드가 숫자로만 구성된 경우 국내 종목을 우선 찾으므로, 국가 코드를 지정해 주어야 한다.
-한국, 중국, 홍콩, 일본 등은 종목 코드가 숫자로 되어 있다.
 
-* 'KR': 한국 (기본값)
-* 'US': 미국
-* 'CN': 중국
-* 'HK': 홍콩
-* 'JP': 일본
-* 'UK': 영국
-* 'FR': 프랑스
+# 거래소 지정하여 조회하기
+
+FinanceDataReader는 종목코드(symbol)가 숫자로만 구성된 경우 한국거래소(KRX)시장을, 영문으로 되어 있는 경우 미국시장(NYSE, NASDAQ, AMEX)의 종목을 우선 검색합니다.
+
+한국과 미국을 제외한 국가의 종목을 조회할 경우에는 명시적으로 거래소(exchange)를 지정하여 사용하세요. 
+
+한국, 중국, 홍콩, 일본 등은 종목 코드가 숫자로 되어 있습니다. 종목코드가 국가간(거래소)에 겹칠 수 있습니다.
+예를 들어, 한국거래소(KRX)의 두산(000150)과 심천거래소(SZSE)에서 Yihua Healthcare(000150)는 종목 코드가 동일합니다.
+
+이런 경우는 다음과 같이 명시적으로 거래소(exchange)를 지정하여 조회 합니다.
 
 ```python
-# 홍콩 7500: CSOP Hang Seng Index Daily (-2x) Inverse
-df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', country='HK')
-df.head(10)
+# 두산(000150) 한국거래소(KRX)) 
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30') # KRX 두산(000150)
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='KRX') # KRX 두산(000150)
+
+# Yihua Healthcare(000150) 심천거래소(SZSE)
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='SZSE') # SZSE
+df = fdr.DataReader('000150', '2018-01-01', '2019-10-30', exchange='심천') # SZSE
 ```
+
+exchange 옵션에 지정할 수 있는 거래소는 다음과 같습니다.
+
+```
+'KRX'(한국거래소), 'NASDAQ'(나스닥), 'NYSE'(뉴욕증권거래소), 'AMEX'(미국증권거래소), 'SSE'(상해), 'SZSE'(심천), 'HKEX'(홍콩), 'TSE'(도쿄)
+```
+
+
+```python
+# 홍콩거래소(HKEX) 7500: CSOP Hang Seng Index Daily (-2x) Inverse
+df = fdr.DataReader('7500', '2019-01-01', '2019-06-30', exchange='HKEX')
+df.head()
+```
+
+
+
 
 <div>
 <table border="1" class="dataframe">
@@ -894,58 +1075,16 @@ df.head(10)
       <td>21010000.0</td>
       <td>0.0067</td>
     </tr>
-    <tr>
-      <th>2019-06-05</th>
-      <td>7.37</td>
-      <td>7.33</td>
-      <td>7.43</td>
-      <td>7.26</td>
-      <td>33080000.0</td>
-      <td>-0.0121</td>
-    </tr>
-    <tr>
-      <th>2019-06-06</th>
-      <td>7.34</td>
-      <td>7.37</td>
-      <td>7.41</td>
-      <td>7.32</td>
-      <td>14450000.0</td>
-      <td>-0.0041</td>
-    </tr>
-    <tr>
-      <th>2019-06-10</th>
-      <td>6.97</td>
-      <td>7.26</td>
-      <td>7.26</td>
-      <td>6.96</td>
-      <td>42890000.0</td>
-      <td>-0.0504</td>
-    </tr>
-    <tr>
-      <th>2019-06-11</th>
-      <td>6.89</td>
-      <td>6.96</td>
-      <td>6.98</td>
-      <td>6.84</td>
-      <td>25710000.0</td>
-      <td>-0.0115</td>
-    </tr>
-    <tr>
-      <th>2019-06-12</th>
-      <td>7.14</td>
-      <td>6.97</td>
-      <td>7.17</td>
-      <td>6.96</td>
-      <td>31630000.0</td>
-      <td>0.0363</td>
-    </tr>
   </tbody>
 </table>
 </div>
 
 
 
-# 한국 지수
+# 지수(index) 조회
+지수를 심볼(symbol)을 지정하여 다양한 지수를 조회할 수 있습니다. 반환형식은 개별 종목과 동일합니다.
+
+### 한국 지수
 심볼 | 설명
 ---------- | ---------------
 KS11 | KOSPI 지수
@@ -956,7 +1095,7 @@ KS200 | KOSPI 200 지수
 KRX100 | KRX 100 
 
 
-# 미국 지수
+### 미국 지수
 심볼 | 설명
 ---------- | ---------------
 DJI | 다우존스 지수
@@ -966,7 +1105,7 @@ VIX | S&P 500 VIX
 
 ※ DJI, IXIC, US500 가 미국 3대 지수
 
-# 국가별 주요 지수
+### 기타 국가별 주요 지수
 심볼 | 설명
 ---------- | ---------------
 JP225 | 닛케이 225 선물
@@ -983,11 +1122,20 @@ FCHI | 프랑스 CAC 40
 import FinanceDataReader as fdr
 
 # KS11 (KOSPI 지수), 2015년~현재
-df = fdr.DataReader('KS11', '2015')
+df = fdr.DataReader('KS11', '2015-01-01')
 df['Close'].plot()
 ```
 
-![png](https://i.imgur.com/Up3WW6Z.png)
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e7b2e10>
+
+
+
+
+![png](https://i.imgur.com/66xiLrx.png)
+
 
 
 ```python
@@ -996,7 +1144,16 @@ df['Close'].plot()
 df = fdr.DataReader('DJI', '2015')
 df['Close'].plot()
 ```
-![png](https://i.imgur.com/ow6Zuut.png)
+
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e78c9d0>
+
+
+
+
+![png](https://i.imgur.com/PmF1qB7.png)
 
 
 
@@ -1007,7 +1164,15 @@ df = fdr.DataReader('DE30', '2015')
 df['Close'].plot()
 ```
 
-![png](https://i.imgur.com/ZaaZP9a.png)
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e897650>
+
+
+
+
+![png](https://i.imgur.com/K3H7xUe.png)
 
 
 # 환율
@@ -1030,10 +1195,19 @@ USD/RUB	| 달러 루블화
 import FinanceDataReader as fdr
 
 # 원달러 환율, 1995년~현재
-df = fdr.DataReader('USD/KRW', '1995')
+df = fdr.DataReader('USD/KRW', '1995-01-01', '2020-12-31')
 df['Close'].plot()
 ```
-![png](https://i.imgur.com/FoLpAZ1.png)
+
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9eb6f1d0>
+
+
+
+
+![png](https://i.imgur.com/BFJYIbw.png)
 
 
 
@@ -1044,7 +1218,15 @@ df = fdr.DataReader('CNY/KRW', '1995')
 df['Close'].plot()
 ```
 
-![png](https://i.imgur.com/eomGlY8.png)
+
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e825410>
+
+
+
+
+![png](https://i.imgur.com/uY8tAMx.png)
 
 
 # 상품선물
@@ -1093,53 +1275,55 @@ df.tail()
   </thead>
   <tbody>
     <tr>
-      <th>2018-12-19</th>
-      <td>3.726</td>
-      <td>3.839</td>
-      <td>3.893</td>
-      <td>3.563</td>
-      <td>136940.0</td>
-      <td>-0.0292</td>
+      <th>2020-02-03</th>
+      <td>1.819</td>
+      <td>1.852</td>
+      <td>1.880</td>
+      <td>1.814</td>
+      <td>163790.0</td>
+      <td>-0.0220</td>
     </tr>
     <tr>
-      <th>2018-12-20</th>
-      <td>3.583</td>
-      <td>3.732</td>
-      <td>3.938</td>
-      <td>3.572</td>
-      <td>151310.0</td>
-      <td>-0.0384</td>
+      <th>2020-02-04</th>
+      <td>1.872</td>
+      <td>1.823</td>
+      <td>1.888</td>
+      <td>1.804</td>
+      <td>184040.0</td>
+      <td>0.0291</td>
     </tr>
     <tr>
-      <th>2018-12-21</th>
-      <td>3.816</td>
-      <td>3.681</td>
-      <td>3.829</td>
-      <td>3.595</td>
-      <td>99260.0</td>
-      <td>0.0650</td>
+      <th>2020-02-05</th>
+      <td>1.861</td>
+      <td>1.876</td>
+      <td>1.884</td>
+      <td>1.825</td>
+      <td>195460.0</td>
+      <td>-0.0059</td>
     </tr>
     <tr>
-      <th>2018-12-23</th>
-      <td>3.735</td>
-      <td>3.686</td>
-      <td>3.736</td>
-      <td>3.677</td>
+      <th>2020-02-06</th>
+      <td>1.862</td>
+      <td>1.865</td>
+      <td>1.906</td>
+      <td>1.832</td>
+      <td>186210.0</td>
+      <td>0.0005</td>
+    </tr>
+    <tr>
+      <th>2020-02-07</th>
+      <td>1.863</td>
+      <td>1.869</td>
+      <td>1.877</td>
+      <td>1.843</td>
       <td>0.0</td>
-      <td>-0.0212</td>
-    </tr>
-    <tr>
-      <th>2018-12-24</th>
-      <td>3.424</td>
-      <td>3.734</td>
-      <td>3.760</td>
-      <td>3.412</td>
-      <td>0.0</td>
-      <td>-0.0833</td>
+      <td>0.0005</td>
     </tr>
   </tbody>
 </table>
 </div>
+
+
 
 
 ```python
@@ -1149,6 +1333,9 @@ import FinanceDataReader as fdr
 df = fdr.DataReader('CL', '2018')
 df.tail()
 ```
+
+
+
 
 <div>
 <table border="1" class="dataframe">
@@ -1174,49 +1361,49 @@ df.tail()
   </thead>
   <tbody>
     <tr>
-      <th>2018-12-19</th>
-      <td>47.20</td>
-      <td>45.93</td>
-      <td>48.00</td>
-      <td>45.93</td>
-      <td>37160.0</td>
-      <td>0.0208</td>
+      <th>2020-02-03</th>
+      <td>50.11</td>
+      <td>51.01</td>
+      <td>51.97</td>
+      <td>49.80</td>
+      <td>876040.0</td>
+      <td>-0.0184</td>
     </tr>
     <tr>
-      <th>2018-12-20</th>
-      <td>45.88</td>
-      <td>47.39</td>
-      <td>47.51</td>
-      <td>45.67</td>
-      <td>794130.0</td>
-      <td>-0.0280</td>
+      <th>2020-02-04</th>
+      <td>49.61</td>
+      <td>49.94</td>
+      <td>51.55</td>
+      <td>49.31</td>
+      <td>859360.0</td>
+      <td>-0.0100</td>
     </tr>
     <tr>
-      <th>2018-12-21</th>
-      <td>45.59</td>
-      <td>46.25</td>
-      <td>46.77</td>
-      <td>45.13</td>
-      <td>694000.0</td>
-      <td>-0.0063</td>
+      <th>2020-02-05</th>
+      <td>50.75</td>
+      <td>49.51</td>
+      <td>51.88</td>
+      <td>49.47</td>
+      <td>887950.0</td>
+      <td>0.0230</td>
     </tr>
     <tr>
-      <th>2018-12-23</th>
-      <td>45.59</td>
-      <td>45.45</td>
-      <td>45.73</td>
-      <td>45.45</td>
+      <th>2020-02-06</th>
+      <td>50.95</td>
+      <td>51.17</td>
+      <td>52.20</td>
+      <td>50.24</td>
+      <td>750660.0</td>
+      <td>0.0039</td>
+    </tr>
+    <tr>
+      <th>2020-02-07</th>
+      <td>50.91</td>
+      <td>51.44</td>
+      <td>51.45</td>
+      <td>50.81</td>
       <td>0.0</td>
-      <td>0.0000</td>
-    </tr>
-    <tr>
-      <th>2018-12-24</th>
-      <td>42.70</td>
-      <td>45.60</td>
-      <td>46.22</td>
-      <td>42.41</td>
-      <td>0.0</td>
-      <td>-0.0634</td>
+      <td>-0.0008</td>
     </tr>
   </tbody>
 </table>
@@ -1284,44 +1471,44 @@ df.tail()
   </thead>
   <tbody>
     <tr>
-      <th>2018-12-19</th>
-      <td>2.762</td>
-      <td>2.819</td>
-      <td>2.861</td>
-      <td>2.750</td>
-      <td>-0.0216</td>
+      <th>2020-02-03</th>
+      <td>1.526</td>
+      <td>1.514</td>
+      <td>1.575</td>
+      <td>1.512</td>
+      <td>0.0071</td>
     </tr>
     <tr>
-      <th>2018-12-20</th>
-      <td>2.808</td>
-      <td>2.767</td>
-      <td>2.814</td>
-      <td>2.748</td>
-      <td>0.0167</td>
+      <th>2020-02-04</th>
+      <td>1.603</td>
+      <td>1.520</td>
+      <td>1.618</td>
+      <td>1.517</td>
+      <td>0.0505</td>
     </tr>
     <tr>
-      <th>2018-12-21</th>
-      <td>2.788</td>
-      <td>2.801</td>
-      <td>2.810</td>
-      <td>2.781</td>
-      <td>-0.0071</td>
+      <th>2020-02-05</th>
+      <td>1.649</td>
+      <td>1.604</td>
+      <td>1.661</td>
+      <td>1.575</td>
+      <td>0.0287</td>
     </tr>
     <tr>
-      <th>2018-12-23</th>
-      <td>2.788</td>
-      <td>2.788</td>
-      <td>2.788</td>
-      <td>2.788</td>
-      <td>0.0000</td>
+      <th>2020-02-06</th>
+      <td>1.644</td>
+      <td>1.649</td>
+      <td>1.684</td>
+      <td>1.633</td>
+      <td>-0.0030</td>
     </tr>
     <tr>
-      <th>2018-12-24</th>
-      <td>2.737</td>
-      <td>2.799</td>
-      <td>2.801</td>
-      <td>2.737</td>
-      <td>-0.0186</td>
+      <th>2020-02-07</th>
+      <td>1.613</td>
+      <td>1.649</td>
+      <td>1.649</td>
+      <td>1.609</td>
+      <td>-0.0190</td>
     </tr>
   </tbody>
 </table>
@@ -1365,7 +1552,14 @@ df['Close'].plot()
 ```
 
 
-![png](https://i.imgur.com/aXrGCG2.png)
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e8f8e50>
+
+
+
+
+![png](https://i.imgur.com/av9cfs6.png)
 
 
 
@@ -1377,5 +1571,378 @@ df = fdr.DataReader('BTC/USD', '2016')
 df['Close'].plot()
 ```
 
-![png](https://i.imgur.com/fLcg4Nn.png)
 
+
+
+    <matplotlib.axes._subplots.AxesSubplot at 0x7f0ba852f9d0>
+
+
+
+
+![png](https://i.imgur.com/bTuXZ4O.png)
+
+
+# 상장폐지 종목 조회
+한국거래소(KRX)의 상장폐지 전체 종목 조회를 제공합니다.
+
+```python
+fdr.StockListing('KRX-DELISTING')
+```
+
+조회결과 컬럼의 내용은 다음과 같습니다.
+* Symbol: 종목코드
+* Name: 종목명
+* DelistingDate: 상장폐지일
+* Reason: 상장폐지 사유
+
+
+
+```python
+# KRX 상장폐지 종목 전체 리스트
+krx_delisting = fdr.StockListing('KRX-DELISTING')
+krx_delisting
+```
+
+
+
+
+<div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>DelistingDate</th>
+      <th>Reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>077280</td>
+      <td>한컴지엠디</td>
+      <td>2020-01-16</td>
+      <td>피흡수합병</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>265920</td>
+      <td>한화수성스팩</td>
+      <td>2020-01-15</td>
+      <td>상장예비심사 청구서 미제출로 관리종목 지정후 1개월 이내 동사유를 미해소</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>265480</td>
+      <td>미래에셋대우스팩1호</td>
+      <td>2020-01-03</td>
+      <td>상장예비심사 청구서 미제출로 관리종목 지정 후 1개월 이내 동 사유 미해소</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>210610</td>
+      <td>소프트캠프</td>
+      <td>2019-12-30</td>
+      <td>피흡수합병</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>122050</td>
+      <td>아이엘사이언스</td>
+      <td>2019-12-27</td>
+      <td>피흡수합병</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>1534</th>
+      <td>034370</td>
+      <td>럭키소재</td>
+      <td>1991-11-11</td>
+      <td>해산 사유 발생</td>
+    </tr>
+    <tr>
+      <th>1535</th>
+      <td>028460</td>
+      <td>태평양건설</td>
+      <td>1991-10-05</td>
+      <td>영업활동정지 6월 계속</td>
+    </tr>
+    <tr>
+      <th>1536</th>
+      <td>028450</td>
+      <td>금성투자금융</td>
+      <td>1991-09-02</td>
+      <td>해산 사유 발생</td>
+    </tr>
+    <tr>
+      <th>1537</th>
+      <td>028440</td>
+      <td>삼화</td>
+      <td>1991-07-12</td>
+      <td>감사의견 의견거절</td>
+    </tr>
+    <tr>
+      <th>1538</th>
+      <td>029260</td>
+      <td>금성전기</td>
+      <td>1991-06-13</td>
+      <td>해산 사유 발생</td>
+    </tr>
+  </tbody>
+</table>
+<p>1539 rows × 4 columns</p>
+</div>
+
+
+
+# KRX 상장폐지 종목 가격 데이터
+상장폐지된 개별 종목의  가격 데이터를 제공합니다. 
+일반 종목의 가격조회와 마찬가지로 fdr.DataReader()를 사용하여 조회하되 exchange 옵션 값을 'KRX-DELISTING'로 지정합니다.
+
+```
+df = fdr.DataReader('036360', exchange='KRX-DELISTING')
+```
+
+결과로 반환되는 데이터프레임에는 시가,고가,저가,종가,거래량,전일대비 외에도 
+기준가, 상장주식수, 액면가, 거래정지 여부, 관리종목 여부 등의 부가정보 컬럼을 더 포함하고 있습니다.
+
+반환 데이터프레임의 컬럼은 다음과 같습니다.
+* Open: 시가
+* High: 고가
+* Low: 저가
+* Close: 종가
+* Volume: 거래량
+* Change: 전일대비 등락
+* Amount: 거래대금
+* Stocks: 상장주식수
+* FaceValue: 액면가
+* StandardPrice: 기준가
+* StopOrder: 거래정지 여부(Y/N)
+* Issues: 관리종목 여부(Y/N)
+
+
+```python
+# KRX delisting stock data 상장폐지 종목 데이터 (상장일~상장폐지일)
+df = fdr.DataReader('036360', exchange='KRX-DELISTING')
+df
+```
+
+
+
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Open</th>
+      <th>High</th>
+      <th>Low</th>
+      <th>Close</th>
+      <th>Volume</th>
+      <th>Change</th>
+      <th>Amount</th>
+      <th>Stocks</th>
+      <th>FaceValue</th>
+      <th>StandardPrice</th>
+      <th>StopOrder</th>
+      <th>Issues</th>
+    </tr>
+    <tr>
+      <th>Date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2001-01-18</th>
+      <td>3800</td>
+      <td>3800</td>
+      <td>3800</td>
+      <td>3800</td>
+      <td>905</td>
+      <td>1900</td>
+      <td>3439000</td>
+      <td>5833338</td>
+      <td>500</td>
+      <td>1900</td>
+      <td>N</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <th>2001-01-19</th>
+      <td>4250</td>
+      <td>4250</td>
+      <td>4250</td>
+      <td>4250</td>
+      <td>740605</td>
+      <td>450</td>
+      <td>3147571250</td>
+      <td>5833338</td>
+      <td>500</td>
+      <td>3800</td>
+      <td>N</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <th>2001-01-22</th>
+      <td>4760</td>
+      <td>4760</td>
+      <td>4760</td>
+      <td>4760</td>
+      <td>120128</td>
+      <td>510</td>
+      <td>571809280</td>
+      <td>5833338</td>
+      <td>500</td>
+      <td>4250</td>
+      <td>N</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <th>2001-01-26</th>
+      <td>5330</td>
+      <td>5330</td>
+      <td>5330</td>
+      <td>5330</td>
+      <td>8868</td>
+      <td>570</td>
+      <td>47266440</td>
+      <td>5833338</td>
+      <td>500</td>
+      <td>4760</td>
+      <td>N</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <th>2001-01-29</th>
+      <td>5960</td>
+      <td>5960</td>
+      <td>5960</td>
+      <td>5960</td>
+      <td>10422</td>
+      <td>630</td>
+      <td>62115120</td>
+      <td>5833338</td>
+      <td>500</td>
+      <td>5330</td>
+      <td>N</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>2009-04-22</th>
+      <td>15</td>
+      <td>15</td>
+      <td>15</td>
+      <td>15</td>
+      <td>2596815</td>
+      <td>5</td>
+      <td>39031215</td>
+      <td>43852794</td>
+      <td>500</td>
+      <td>20</td>
+      <td>N</td>
+      <td>Y</td>
+    </tr>
+    <tr>
+      <th>2009-04-23</th>
+      <td>15</td>
+      <td>15</td>
+      <td>10</td>
+      <td>10</td>
+      <td>3686592</td>
+      <td>5</td>
+      <td>39664090</td>
+      <td>43852794</td>
+      <td>500</td>
+      <td>15</td>
+      <td>N</td>
+      <td>Y</td>
+    </tr>
+    <tr>
+      <th>2009-04-24</th>
+      <td>10</td>
+      <td>10</td>
+      <td>5</td>
+      <td>10</td>
+      <td>2312778</td>
+      <td>0</td>
+      <td>22688460</td>
+      <td>43852794</td>
+      <td>500</td>
+      <td>10</td>
+      <td>N</td>
+      <td>Y</td>
+    </tr>
+    <tr>
+      <th>2009-04-27</th>
+      <td>5</td>
+      <td>10</td>
+      <td>5</td>
+      <td>5</td>
+      <td>4644295</td>
+      <td>5</td>
+      <td>28588310</td>
+      <td>43852794</td>
+      <td>500</td>
+      <td>10</td>
+      <td>N</td>
+      <td>Y</td>
+    </tr>
+    <tr>
+      <th>2009-04-28</th>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+      <td>9958363</td>
+      <td>0</td>
+      <td>49791815</td>
+      <td>43852794</td>
+      <td>500</td>
+      <td>5</td>
+      <td>N</td>
+      <td>Y</td>
+    </tr>
+  </tbody>
+</table>
+<p>2045 rows × 12 columns</p>
+</div>
+
+
+
+#### 2018-2020 [FinanceData.KR](http://financedata.kr) | [facebook.com/financedata](http://facebook.com/financedata)
