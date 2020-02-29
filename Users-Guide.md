@@ -537,13 +537,6 @@ df['Close'].plot()
 ```
 
 
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0ba82dd2d0>
-
-
-
-
 ![png](https://i.imgur.com/R4IF2MM.png)
 
 
@@ -645,14 +638,6 @@ df = fdr.DataReader('AAPL', '2017')
 df['Close'].plot()
 ```
 
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9f1777d0>
-
-
-
-
 ![png](https://i.imgur.com/BaN3lpz.png)
 
 
@@ -664,14 +649,6 @@ import FinanceDataReader as fdr
 df = fdr.DataReader('AMZN', '2010')
 df['Close'].plot()
 ```
-
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0ba83afc10>
-
-
-
 
 ![png](https://i.imgur.com/dplguz0.png)
 
@@ -696,13 +673,6 @@ len(df)
 ```python
 df['Close'].plot()
 ```
-
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e930b10>
-
-
 
 
 ![png](https://i.imgur.com/B1PPZkZ.png)
@@ -1092,6 +1062,7 @@ KQ11 | KOSDAQ 지수
 KS50 | KOSPI 50 지수
 KS100 | KOSPI 100 지수
 KS200 | KOSPI 200 지수
+KQ150 | KOSDAQ 150 지수
 KRX100 | KRX 100 
 
 
@@ -1126,14 +1097,6 @@ df = fdr.DataReader('KS11', '2015-01-01')
 df['Close'].plot()
 ```
 
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e7b2e10>
-
-
-
-
 ![png](https://i.imgur.com/66xiLrx.png)
 
 
@@ -1145,14 +1108,6 @@ df = fdr.DataReader('DJI', '2015')
 df['Close'].plot()
 ```
 
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e78c9d0>
-
-
-
-
 ![png](https://i.imgur.com/PmF1qB7.png)
 
 
@@ -1163,14 +1118,6 @@ df['Close'].plot()
 df = fdr.DataReader('DE30', '2015')
 df['Close'].plot()
 ```
-
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e897650>
-
-
-
 
 ![png](https://i.imgur.com/K3H7xUe.png)
 
@@ -1199,14 +1146,6 @@ df = fdr.DataReader('USD/KRW', '1995-01-01', '2020-12-31')
 df['Close'].plot()
 ```
 
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9eb6f1d0>
-
-
-
-
 ![png](https://i.imgur.com/BFJYIbw.png)
 
 
@@ -1217,13 +1156,6 @@ df['Close'].plot()
 df = fdr.DataReader('CNY/KRW', '1995')
 df['Close'].plot()
 ```
-
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e825410>
-
-
 
 
 ![png](https://i.imgur.com/uY8tAMx.png)
@@ -1551,14 +1483,6 @@ df = fdr.DataReader('BTC/KRW', '2016')
 df['Close'].plot()
 ```
 
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0b9e8f8e50>
-
-
-
-
 ![png](https://i.imgur.com/av9cfs6.png)
 
 
@@ -1570,14 +1494,6 @@ import FinanceDataReader as fdr
 df = fdr.DataReader('BTC/USD', '2016')
 df['Close'].plot()
 ```
-
-
-
-
-    <matplotlib.axes._subplots.AxesSubplot at 0x7f0ba852f9d0>
-
-
-
 
 ![png](https://i.imgur.com/bTuXZ4O.png)
 
