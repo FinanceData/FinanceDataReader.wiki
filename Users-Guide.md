@@ -62,18 +62,12 @@ import FinanceDataReader as fdr
 fdr.__version__
 ```
 
-
-
-
-    '0.9.1'
-
-
+'0.9.3'
 
 # 거래소별 상장 종목 리스트
 종목 데이터 전체를 얻기 위해 사용할 수 있는 거래소 심볼은 다음과 같습니다.
 
 ### 한국
-
 심볼 | 거래소
 --------|---------
 `KRX` | KRX 종목 전체
@@ -81,6 +75,8 @@ fdr.__version__
 `KOSDAQ`  | KOSDAQ 종목 
 `KONEX`  | KONEX 종목
 `KRX-DELISTING` | KRX상장폐지종목
+
+<img src="https://i.imgur.com/9I5OJ2y.png" >
 
 ※ KRX는 KOSPI,KOSDAQ,KONEX 모두 포함합니다.
 
@@ -92,84 +88,6 @@ fdr.__version__
 `AMEX`  | AMEX 종목  
 `S&P500` | S&P 500 종목 
 
-
-
-
-
-```python
-import FinanceDataReader as fdr
-
-# 한국거래소 상장종목 전체
-krx = fdr.StockListing('KRX')
-krx.head()
-```
-
-
-
-
-<div>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Symbol</th>
-      <th>Name</th>
-      <th>Sector</th>
-      <th>Industry</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>155660</td>
-      <td>DSR</td>
-      <td>1차 비철금속 제조업</td>
-      <td>합섬섬유로프</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>001250</td>
-      <td>GS글로벌</td>
-      <td>상품 종합 도매업</td>
-      <td>수출입업(시멘트,철강금속,전기전자,섬유,기계화학),상품중개,광업,채석업/하수처리 서...</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>082740</td>
-      <td>HSD엔진</td>
-      <td>일반 목적용 기계 제조업</td>
-      <td>대형선박용엔진,내연발전엔진</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>011070</td>
-      <td>LG이노텍</td>
-      <td>전자부품 제조업</td>
-      <td>기타 전자부품 제조업</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>010120</td>
-      <td>LS산전</td>
-      <td>전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업</td>
-      <td>고압기기,저압기기,변압기,배전반,PLC,인버터,빌딩설비,공조기,건축배관,자동화기기 ...</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-
-
-
-```python
-# 한국거래소(KRX)의 전체 상장종목 수
-len(krx)
-```
-
-
-
-
-    2355
 
 
 
