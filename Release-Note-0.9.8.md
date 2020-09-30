@@ -3,7 +3,7 @@
 ## FRED 데이터 추가(data_source)
 FRED https://fred.stlouisfed.org/ 시계열 데이터를 가져오는 기능이 추가되었습니다. FRED는 다양한 경제지표 데이터를 제공합니다. FRED의 심볼을 지정하고 data_source에 'fred'를 지정하는 것으로 데이터를 가져올 수 있습니다. 
 
-간단한 예로 달러당원화 환율( https://fred.stlouisfed.org/series/DEXKOUS ) 데이터 약 40년 분량의 데이터를 다음과 같은 한줄의 코드로 가져올 수 있습니다.
+간단한 예로 달러당원화 환율( https://fred.stlouisfed.org/series/DEXKOUS ) 데이터를(일별 약 40년 분량) 다음과 같은 한 줄의 코드로 가져올 수 있습니다.
 
 ![](https://i.imgur.com/1OBc9Pa.png)
 
