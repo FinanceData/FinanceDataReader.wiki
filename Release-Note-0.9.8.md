@@ -26,7 +26,9 @@ df = fdr.DataReader(['M2', 'NASDAQCOM'], data_source='fred')
 ## 국가별 주요 거래소의 상장 종목 리스트
 국가별 주요 거래소의 상장 종목 리스트를 가져옵니다. 
 
-![](https://i.imgur.com/fHs5BTH.png)
+예를 들어, NYSE(뉴욕증권거래소)에 상장된 전체종목 리스트는 다음과 같이 가져옵니다.
+
+![](https://i.imgur.com/opfkssT.png)
 
 지원되는 거래소는 다음과 같습니다.
 
@@ -41,7 +43,7 @@ df = fdr.DataReader(['M2', 'NASDAQCOM'], data_source='fred')
 1. SZSE (심천증권거래소, 중국)
 1. HKEX (홍콩증권거래소, 홍콩)
 1. TSE (도쿄증권거래소, 일본)
-1. HOSE (호치민증권거래소, 베트남) - 추가예정
+1. HOSE (호치민증권거래소, 베트남)
 
 ## 거래소별 종목 가격 데이터
 해당 국가의 거래소별로 해당 거래소에 상장된 종목의 가격 데이터를 가져옵니다.
@@ -77,9 +79,9 @@ fdr.DataReader('9984', '2020-01-01', exchange='TSE')
 ```
 
 ## 관리종목 데이터
+관리종목 전체 지정일자와 사유 데이터를 가져옵니다. 'KRX-ADMINISTRATIVE'를 지정합니다.
+
 ![](https://i.imgur.com/8p0aCAA.png)
 
 
-## 시간이 많이 걸리는 작업에 진행막대 표시
-![](https://i.imgur.com/h0C7FdK.png)
 
