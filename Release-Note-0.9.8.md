@@ -72,8 +72,8 @@ fdr.DataReader('000333', '2020-01-01', exchange='SZSE')
 # 토요타 자동차(7203:TSE) 
 fdr.DataReader('7203', '2020-01-01', exchange='TSE')
 
-# 소프트뱅크그룹(7203:TSE) 
-fdr.DataReader('7203', '2020-01-01', exchange='TSE')
+# 소프트뱅크그룹(9984:TSE) 
+fdr.DataReader('9984', '2020-01-01', exchange='TSE')
 ```
 
 ## 관리종목 데이터
