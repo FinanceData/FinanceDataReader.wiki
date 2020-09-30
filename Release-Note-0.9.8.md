@@ -17,10 +17,10 @@ hou_nas = fdr.DataReader(['HSN1F', 'NASDAQCOM'], data_source='fred')
 ## 국가별 주요 거래소의 상장 종목 리스트
 국가별 주요 거래소의 상장 종목 리스트를 가져옵니다. 지원되는 거래소는 다음과 같습니다.
 
-1. KRX(코스피, 코스닥, 코넥스 전체, 한국)
-1. KOSPI(코스피, 한국)
-1. KOSDAQ(코스닥, 한국)
-1. KONEX(코넥스, 한국)
+1. KRX (전체, 한국)
+1. KOSPI (코스피, 한국)
+1. KOSDAQ (코스닥, 한국)
+1. KONEX (코넥스, 한국)
 1. NYSE (뉴욕증권거래소, 미국)
 1. NASDAQ (나스닥, 미국)
 1. AMEX (미국증권거래소, 미국)
