@@ -5,13 +5,13 @@ FRED https://fred.stlouisfed.org/ 시계열 데이터를 가져오는 기능이 
 
 ```python
 #  M2통화량
-m2 = fdr.DataReader('M2', data_source='fred') 
+df = fdr.DataReader('M2', data_source='fred') 
 
 #  NASDAQCOM 나스닥종합지수
-nq = fdr.DataReader('NASDAQCOM', data_source='fred') 
+df = fdr.DataReader('NASDAQCOM', data_source='fred') 
 
 # HSN1F 주택판매지수, NASDAQCOM 나스닥종합지수 
-hou_nas = fdr.DataReader(['HSN1F', 'NASDAQCOM'], data_source='fred') 
+df = fdr.DataReader(['HSN1F', 'NASDAQCOM'], data_source='fred') 
 ```
 
 ## 국가별 주요 거래소의 상장 종목 리스트
@@ -30,14 +30,14 @@ hou_nas = fdr.DataReader(['HSN1F', 'NASDAQCOM'], data_source='fred')
 1. TSE (도쿄증권거래소, 일본)
 1. HOSE (호치민증권거래소, 베트남)
 
+
+
 ## 거래소별 종목 가격 데이터
-
-## 거래소별 종목 리스트
-
-## 시간이 많이 걸리는 작업에 진행막대 표시
-![](https://i.imgur.com/h0C7FdK.png)
 
 ## 관리종목 데이터
 ![](https://i.imgur.com/8p0aCAA.png)
 
-## 기타 BUG FIX
+
+## 시간이 많이 걸리는 작업에 진행막대 표시
+![](https://i.imgur.com/h0C7FdK.png)
+
