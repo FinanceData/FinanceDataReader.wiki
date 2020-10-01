@@ -78,10 +78,24 @@ fdr.DataReader('7203', '2020-01-01', exchange='TSE')
 fdr.DataReader('9984', '2020-01-01', exchange='TSE')
 ```
 
+베트남(HOSE 호치민증권거래소)
+```python
+# Vietcombank(VCB 베트남 무역은행) (VCB:HOSE 호치민증권거래소)
+fdr.DataReader('VCB', '2020-01-01', exchange='HOSE')
+
+# Vingroup JSC(VIC:HOSE 호치민증권거래소)
+fdr.DataReader('VIC', '2020-01-01', exchange='HOSE')
+```
+
+
 ## 관리종목 데이터
 관리종목 전체 지정일자와 사유 데이터를 가져옵니다. 'KRX-ADMINISTRATIVE'를 지정합니다.
 
 ![](https://i.imgur.com/8p0aCAA.png)
 
+## 그밖에 comment
+* http://old.nasdaq.com 이 데이터 서비스가 종료되어 NYSE, NASDAQ, AMEX, 종목 리스트는 모두 https://finance.naver.com/ 에서 가져옵니다.
+* 오래 걸리는 작업에 진행 막대 표시 (tqdm)
+* 기타 사소한 BUG FIX
 
 
