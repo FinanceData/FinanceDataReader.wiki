@@ -23,6 +23,22 @@ df = fdr.DataReader('HSN1F', data_source='fred')
 df = fdr.DataReader(['M2', 'NASDAQCOM'], data_source='fred') 
 ```
 
+참고로 가져올 수 있는 데이터의 예를 들면 다음과 같습니다. (약 40만개의 경제데이터와 80개 국가의 국제, 공공부문, 민간부문 데이터를 가져올 수 있습니다)
+* DEXKOUS: 원화달러화 환율
+* M2: M2통화량
+* NASDAQCOM: 나스닥종합지수
+* KORCPIALLMINMEI: 한국 종합소비자물가지수 
+* KORCPIHOUMINMEI: 한국 주택소비자물가지수
+* KORCPIENGMINMEI: 한국 에너지소비자물가지수
+* KORCPIFODMINMEI: 한국 식음료소비자물가지수
+* KORRGDPR: 한국 실질 GDP
+* KORRGDPC: 한국 1인당 실질 GDP
+* MKTGDPKRA646NWDB: 한국 GDP
+* MKTGDPCNA646NWDB: 중국 GDP
+* HDTGPDKRQ163N: GDP 대비 가계부채
+
+https://fred.stlouisfed.org/ 페이지 검색을 통해 심볼을 찾을 수 있습니다.
+
 ## 국가별 주요 거래소의 상장 종목 리스트
 국가별 주요 거래소의 상장 종목 리스트를 가져옵니다. 
 
