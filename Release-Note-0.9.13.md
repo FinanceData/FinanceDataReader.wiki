@@ -7,3 +7,6 @@
 주요지수 데이터 확인하였음
 
 <img src="https://i.imgur.com/qXyWTtR.png" width="30%">
+
+
+<img src="https://i.imgur.com/eoQJF5f.png" width="30%">
