@@ -70,11 +70,12 @@ fdr.__version__
 ### 한국
 심볼 | 거래소
 --------|---------
-`KRX` | KRX 종목 전체
-`KOSPI` | KOSPI 종목   
-`KOSDAQ`  | KOSDAQ 종목 
-`KONEX`  | KONEX 종목
-`KRX-DELISTING` | KRX상장폐지종목
+`KRX` | KRX 종목 리스트 전체
+`KOSPI` | KOSPI 리스트 종목
+`KOSDAQ`  | KOSDAQ 리스트 종목 
+`KONEX`  | KONEX 리스트 종목
+`KRX-DELISTING` | KRX상장폐지종목 리스트 
+`KRX-MARCAP` | KRX 시가총액순 종목 리스트
 
 <img src="https://i.imgur.com/9I5OJ2y.png" >
 
