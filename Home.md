@@ -91,7 +91,6 @@ sp500 = fdr.StockListing('S&P500')
 ```
 
 ## Using FinanceDataReader
-* 사용자 안내서 [Users-Guide](https://github.com/FinanceData/FinanceDataReader/wiki/Users-Guide)
 * 퀵 레퍼런스 [Quick-Reference (Symbol List)](https://github.com/FinanceData/FinanceDataReader/wiki/Quick-Reference)
 
 ## FinanceDataReader Notebooks
