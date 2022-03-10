@@ -1,6 +1,3 @@
-```python
-pip install -U finance-datareader
-```
 * 2021-03-10 [[Release Note 0.9.32]]
 * 2021-02-20 [[Release Note 0.9.30]]
 * 2021-01-17 [[Release Note 0.9.14]]
