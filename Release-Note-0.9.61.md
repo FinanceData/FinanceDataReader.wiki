@@ -11,15 +11,15 @@ df = fdr.DataReader('KS11', '2023-01-01', '2023-06-30')
 fdr.chart.plot(df)
 ```
 
-![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/13969943-d391-4433-a07c-6975c605b767)
+![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/13969943-d391-4433-a07c-6975c605b767){: width="80%"}
 
 다양한 기술적 지표와 사용자 정의 annotation 을 추가하고 있습니다.
 
 사용자 정의 이동평균선 추가
-![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/01ea42ed-e95e-489f-87e6-ad10ff0ffea5)
+![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/01ea42ed-e95e-489f-87e6-ad10ff0ffea5){: width="80%"}
 
 사용자 정의 구간 하일라이트 추가 (빨간색 영역)
-![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/ce55eaa3-9700-4511-a654-7fe4ad84b2be)
+![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/ce55eaa3-9700-4511-a654-7fe4ad84b2be){: width="80%"}
 
 상세한 내용은 추가 문서화를 공지합니다.
 
@@ -41,7 +41,7 @@ import FinanceDataReader as fdr
 df = fdr.SnapDataReader('KRX/INDEX/LIST') 
 df
 ```
-![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/a4a4722e-055f-41f4-9ec3-019b808a5823)
+![image](https://github.com/FinanceData/FinanceDataReader/assets/806717/a4a4722e-055f-41f4-9ec3-019b808a5823){: width="30%"}
 
 ```python
 # 코스피 대형주 종목 리스트
