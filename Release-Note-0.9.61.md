@@ -34,8 +34,8 @@ FinanceDataReader 에 SnapDataReader()가 추가 됩니다.
 import FinanceDataReader as fdr 
 
 # KRX 지수목록
-df = fdr.SnapDataReader('KRX/INDEX/LIST') 
-df
+indices = fdr.SnapDataReader('KRX/INDEX/LIST') 
+indices 
 ```
 <img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/a4a4722e-055f-41f4-9ec3-019b808a5823" width="30%">
 
@@ -44,8 +44,8 @@ df
 
 ```python
 # 코스피 대형주 종목 리스트
-indices = fdr.SnapDataReader('KRX/INDEX/STOCK/1002')
-indices 
+stocks = fdr.SnapDataReader('KRX/INDEX/STOCK/1002')
+stocks
 ```
 
 <img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/04b31d1d-cd25-4e15-aa03-493a8d0e2a74" width="60%">
