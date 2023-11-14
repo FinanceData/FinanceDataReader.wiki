@@ -3,7 +3,6 @@
 import FinanceDataReader as fdr
 
 df = fdr.DataReader('KS11', '2023-01-01', '2023-06-30')
-
 fdr.chart.plot(df)
 ```
 위와 같이 코스피지수(KS11) 데이터를 가져와서 단 한줄의 코드로 캔들차트로 그릴 수 있습니다.
