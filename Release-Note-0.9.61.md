@@ -21,7 +21,7 @@ fdr.chart.plot(df)
 사용자 정의 구간 하일라이트 추가 (빨간색 영역)  
 <img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/ce55eaa3-9700-4511-a654-7fe4ad84b2be" width="80%">
 
-상세한 내용은 추가 문서화를 공지합니다.  
+상세한 내용은 향후 추가 문서화를 통해 지속적으로 정리해나갈 예정입니다.
 
 https://facebook.com/financedata
 
