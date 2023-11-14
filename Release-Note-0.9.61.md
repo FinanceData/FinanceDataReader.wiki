@@ -44,8 +44,8 @@ df
 
 ```python
 # 코스피 대형주 종목 리스트
-df = fdr.SnapDataReader('KRX/INDEX/STOCK/1002')
-df
+indices = fdr.SnapDataReader('KRX/INDEX/STOCK/1002')
+indices 
 ```
 
 <img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/04b31d1d-cd25-4e15-aa03-493a8d0e2a74" width="60%">
