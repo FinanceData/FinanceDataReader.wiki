@@ -1,4 +1,4 @@
-* 2023-11-14 [[Release Note 0.9.60]]
+* 2023-11-14 [[Release Note 0.9.61]]
 * 2022-10-25 [[Release Note 0.9.50]]
 * 2022-09-23 [[Release Note 0.9.40]]
 * 2022-06-22 [[Release Note 0.9.34]]
