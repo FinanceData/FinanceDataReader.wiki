@@ -41,7 +41,7 @@ import FinanceDataReader as fdr
 df = fdr.SnapDataReader('KRX/INDEX/LIST') 
 df
 ```
-<img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/a4a4722e-055f-41f4-9ec3-019b808a5823" width="40%">
+<img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/a4a4722e-055f-41f4-9ec3-019b808a5823" width="30%">
 
 
 ```python
@@ -50,7 +50,7 @@ df = fdr.SnapDataReader('KRX/INDEX/STOCK/1002')
 df
 ```
 
-<img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/04b31d1d-cd25-4e15-aa03-493a8d0e2a74" width="40%">
+<img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/04b31d1d-cd25-4e15-aa03-493a8d0e2a74" width="60%">
 
 ## 3) 데이터소스 표기법 정리
 데이터소스(거래소)와 종목코드가 혼용되지 않도록 하기 위해, 데이터소스(거래소)를 명시하는 표기법을 정리하였습니다.
