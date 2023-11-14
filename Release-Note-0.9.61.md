@@ -44,6 +44,8 @@ df
 <img src="https://github.com/FinanceData/FinanceDataReader/assets/806717/a4a4722e-055f-41f4-9ec3-019b808a5823" width="30%">
 
 
+사용 가능한 지수 목륵은 [[한국거래소 지수]]를 참고하세요
+
 ```python
 # 코스피 대형주 종목 리스트
 df = fdr.SnapDataReader('KRX/INDEX/STOCK/1002')
