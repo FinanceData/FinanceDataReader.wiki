@@ -1,5 +1,4 @@
 [[Home]]
 * [[Quick Reference]]
-* [[Changes]]
-    * [[Release Notes]]
+* [[Release Notes]]
 * [[한국거래소 지수]]
