@@ -103,7 +103,7 @@ fdr.DataReader('YAHOO:000100.KS', '2023') # 2023년 ~ 현재까지 가격 데이
 fdr.DataReader('YAHOO:000100.KS', '2023', '2024') # 2023년 데이터
 ```
 
-KRX (2년 조회 제한 해결)
+KRX 개별종목 가격 데이터 (2년 조회 제한 해결)
 ```python
 >>> fdr.DataReader('KRX:000100') # (기간 지정 하지 않은 경우) 1995-05-02 ~ 현재, 2년단위로 가져와  합쳐서 반환합니다
              Open   High    Low  Close   Volume  Change  UpDown  Comp        Amount         MarCap    Shares
