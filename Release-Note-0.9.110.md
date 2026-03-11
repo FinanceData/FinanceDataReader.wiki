@@ -60,6 +60,4 @@ df = fdr.DataReader('005930')
 df = fdr.DataReader('NAVER:005930')
 ```
 
-----
-2026 [FinanceData.KR]()
 
