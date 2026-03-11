@@ -33,7 +33,7 @@
 이제 사용자는 **기존 코드를 수정하지 않고 그대로 사용할 수 있습니다.**
 또한 **KRX 계정(ID/PW)을 별도로 입력할 필요도 없습니다.**
 
----
+
 
 ## Available Updates
 
@@ -84,7 +84,6 @@ stocks = fdr.StockListing('KRX-DELISTING')   # 상장폐지 종목 전체
 df = fdr.SnapDataReader('KRX/INDEX/LIST')
 ```
 
----
 
 ## Not Yet Supported
 
@@ -104,7 +103,6 @@ df = fdr.SnapDataReader('KRX/INDEX/STOCK/5106')  # KRX ESG Leaders 150 테마 �
 df = fdr.DataReader('KRX:005930')  # KRX 개별 종목 가격
 ```
 
----
 
 ## Priority Note
 
