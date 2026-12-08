@@ -1,7 +1,7 @@
 # FinanceDataReader
 * [FinanceData.KR](FinanceData.KR) : Open Source Financial data reader
 
-## quick-start
+## Quick-start
 * https://github.com/FinanceData/FinanceDataReader#quick-start
 
 ## Release Note
